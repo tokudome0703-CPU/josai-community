@@ -49,14 +49,14 @@ header{background:#1e293b;color:#fff;padding:12px 18px;display:flex;justify-cont
 <script>
 var sb = window.supabase.createClient('https://' + 'vztubcokneznovvydnmp' + '.supabase.co', 'sb_publishable_oJaJpcGS6ayXwoVUcGecYA_ZHPYM83U');
 var ADMIN_MAILS = ['tokudome@josai.ac.jp', 'tokudome@st.josai.ac.jp'];
-var tab='event',uMail=localStorage.getItem('ch_user')||'',data=[],dms=JSON.parse(localStorage.getItem('ch_dms')||'null')||[],cid=null;
+var tab='event',uMail=localStorage.getItem('ch_user')||'',data=new Array(),dms=JSON.parse(localStorage.getItem('ch_dms')||'null')||new Array(),localJoined=JSON.parse(localStorage.getItem('ch_joined')||'{}'),cid=null,busy=false;
 var ALLOWED=['@josai.ac.jp','@st.josai.ac.jp'];
 
 function isJosaiMail(m){var email=m.trim().toLowerCase(),at=email.indexOf('@');if(at<=0)return false;for(var i=0;i<ALLOWED.length;i++){var d=ALLOWED[i];if(email.slice(-d.length)===d&&email.length>d.length)return true}return false}
 function canEdit(author){var cur=uMail.trim().toLowerCase();if(!cur)return false;return (author&&author.toLowerCase()===cur)||ADMIN_MAILS.indexOf(cur)!==-1}
 function el(id){return document.getElementById(id)}
 
-async function loadPosts(){var res=await sb.from('posts').select('*').order('id',{ascending:false});if(res.data){data=res.data;draw()}}
+async function loadPosts(){var res=await sb.from('posts').select().order('id',{ascending:false});if(res.data){data=res.data;draw()}}
 if(uMail){el('s1').style.display='none';el('s3').style.display='block';el('uLab').textContent=uMail;loadPosts()}
 el('b1').onclick=function(){var m=el('mail').value.trim().toLowerCase();if(!isJosaiMail(m)){el('e1').textContent='城西大学のメールアドレス（@josai.ac.jp / @st.josai.ac.jp）のみ利用できます';return}el('e1').textContent='';uMail=m;el('showM').textContent=m;el('s1').style.display='none';el('s2').style.display='flex'};
 el('bBack').onclick=function(){el('s2').style.display='none';el('s1').style.display='flex'};
@@ -65,26 +65,71 @@ el('bOut').onclick=function(){localStorage.removeItem('ch_user');uMail='';el('s3
 
 var ts=document.querySelectorAll('.tab');for(var i=0;i<ts.length;i++){ts[i].onclick=function(){for(var j=0;j<ts.length;j++)ts[j].classList.remove('active');this.classList.add('active');tab=this.getAttribute('data-t');el('postSec').style.display=(tab==='dm')?'none':'block';el('dmSec').style.display=(tab==='dm')?'block':'none';draw()}}
 el('bForm').onclick=function(){el('fArea').style.display=(el('fArea').style.display==='none')?'block':'none'};
-el('bAdd').onclick=async function(){var t=el('inTitle').value.trim(),d=el('inDesc').value.trim();if(!t||!d)return alert('タイトルと詳細を入力してください');var id='p_'+Date.now();var res=await sb.from('posts').insert([{id:id,type:el('inT').value,title:t,meta:el('inMeta').value.trim()||'学内',desc:d,author:uMail,count:1}]);if(res.error)return alert('投稿エラー: '+res.error.message);await sb.from('messages').insert([{room_id:id,sender:'system',text:'こんにちは！「'+t+'」について気軽にメッセージしてください！'}]);el('inTitle').value='';el('inMeta').value='';el('inDesc').value='';el('fArea').style.display='none';loadPosts()};
+el('bAdd').onclick=async function(){var t=el('inTitle').value.trim(),d=el('inDesc').value.trim();if(!t||!d)return alert('タイトルと詳細を入力してください');var id='p_'+Date.now();var res=await sb.from('posts').insert([{id:id,type:el('inT').value,title:t,meta:el('inMeta').value.trim()||'学内',desc:d,author:uMail,count:1,joined_users:[uMail]}]);if(res.error)return alert('投稿エラー: '+res.error.message);localJoined[id]=true;localStorage.setItem('ch_joined',JSON.stringify(localJoined));await sb.from('messages').insert([{room_id:id,sender:'system',text:'こんにちは！「'+t+'」について気軽にメッセージしてください！'}]);el('inTitle').value='';el('inMeta').value='';el('inDesc').value='';el('fArea').style.display='none';loadPosts()};
 el('bNewDm').onclick=function(){var n=el('dmName').value.trim(),m=el('dmMail').value.trim().toLowerCase();if(!n){el('eDm').textContent='相手の名前を入力してください';return}if(!isJosaiMail(m)){el('eDm').textContent='城西大学のメールアドレス（@josai.ac.jp / @st.josai.ac.jp）を入力してください';return}el('eDm').textContent='';var pair=[uMail,m].sort().join('_');var id='dm_'+pair;dms.unshift({id:id,name:n,mail:m});localStorage.setItem('ch_dms',JSON.stringify(dms));el('dmName').value='';el('dmMail').value='';draw();openC(id,n+'（'+m+'）')};
 el('kw').oninput=draw;
 
 function draw(){
 if(tab==='dm'){var dl=el('dmList');dl.innerHTML='';if(dms.length===0){var em=document.createElement('div');em.className='empty';em.textContent='まだ個人チャットがありません。上の欄から相手を追加できます。';dl.appendChild(em);return}for(var x=0;x<dms.length;x++){var dm=dms[x],row=document.createElement('div');row.className='dm-row';var info=document.createElement('div'),b=document.createElement('b'),sub=document.createElement('div');b.textContent='👤 '+dm.name;sub.style.cssText='font-size:12px;color:#64748b';sub.textContent=dm.mail;info.appendChild(b);info.appendChild(sub);var btns=document.createElement('div');btns.style.cssText='display:flex;gap:6px';var ob=document.createElement('button');ob.type='button';ob.className='btn';ob.style.cssText='width:auto;padding:6px 12px';ob.textContent='💬 開く';ob.onclick=(function(t){return function(){openC(t.id,t.name)}})(dm);var db=document.createElement('button');db.type='button';db.className='del';db.textContent='削除';db.onclick=(function(tid){return function(){delDm(tid)}})(dm.id);btns.appendChild(ob);btns.appendChild(db);row.appendChild(info);row.appendChild(btns);dl.appendChild(row)}return}
 var k=el('kw').value.toLowerCase(),box=el('list'),shown=0;box.innerHTML='';
-for(var i=0;i<data.length;i++){var it=data[i];if(it.type!==tab)continue;if(it.title.toLowerCase().indexOf(k)===-1&&it.desc.toLowerCase().indexOf(k)===-1)continue;shown++;var c=document.createElement('div');c.className='card';var topWrap=document.createElement('div'),top=document.createElement('div');top.className='top';var tg=document.createElement('span');tg.className='tag';tg.textContent='新着';top.appendChild(tg);if(canEdit(it.author)){var ctrl=document.createElement('div');ctrl.style.cssText='display:flex;gap:4px';var edB=document.createElement('button');edB.type='button';edB.className='edit';edB.textContent='編集';edB.onclick=(function(pid){return function(){editIt(pid)}})(it.id);var dlB=document.createElement('button');dlB.type='button';dlB.className='del';dlB.textContent='削除';dlB.onclick=(function(pid){return function(){delIt(pid)}})(it.id);ctrl.appendChild(edB);ctrl.appendChild(dlB);top.appendChild(ctrl)}var h3=document.createElement('h3');h3.style.cssText='margin:8px 0 4px;font-size:16px';h3.textContent=it.title;var pm=document.createElement('p');pm.style.cssText='font-size:12px;color:#64748b;margin:0 0 6px';pm.textContent=it.meta+(it.author?' ｜ 投稿: '+it.author:'');var pd=document.createElement('p');pd.style.cssText='font-size:13px;margin:0';pd.textContent=it.desc;topWrap.appendChild(top);topWrap.appendChild(h3);topWrap.appendChild(pm);topWrap.appendChild(pd);var acts=document.createElement('div');acts.className='acts';var jb=document.createElement('button');jb.type='button';jb.className='btn';jb.textContent='👍 参加('+(it.count||1)+')';jb.onclick=(function(pid,cnt){return function(){joinIt(pid,cnt)}})(it.id,it.count||1);var cb=document.createElement('button');cb.type='button';cb.className='btn btn-sub';cb.textContent='💬 チャット';cb.onclick=(function(item){return function(){openC(item.id,item.title)}})(it);acts.appendChild(jb);acts.appendChild(cb);c.appendChild(topWrap);c.appendChild(acts);box.appendChild(c)}
+for(var i=0;i<data.length;i++){
+var it=data[i];if(it.type!==tab)continue;
+if(it.title.toLowerCase().indexOf(k)===-1&&it.desc.toLowerCase().indexOf(k)===-1)continue;
+shown++;
+var listUsers=Array.isArray(it.joined_users)?it.joined_users:new Array();
+var isJoined=(listUsers.indexOf(uMail)!==-1)||Boolean(localJoined[it.id]);
+var totalCount=listUsers.length>0?listUsers.length:(it.count||1);
+
+var c=document.createElement('div');c.className='card';
+var topWrap=document.createElement('div'),top=document.createElement('div');top.className='top';
+var tg=document.createElement('span');tg.className='tag';tg.textContent='新着';top.appendChild(tg);
+if(canEdit(it.author)){var ctrl=document.createElement('div');ctrl.style.cssText='display:flex;gap:4px';var edB=document.createElement('button');edB.type='button';edB.className='edit';edB.textContent='編集';edB.onclick=(function(pid){return function(){editIt(pid)}})(it.id);var dlB=document.createElement('button');dlB.type='button';dlB.className='del';dlB.textContent='削除';dlB.onclick=(function(pid){return function(){delIt(pid)}})(it.id);ctrl.appendChild(edB);ctrl.appendChild(dlB);top.appendChild(ctrl)}
+var h3=document.createElement('h3');h3.style.cssText='margin:8px 0 4px;font-size:16px';h3.textContent=it.title;
+var pm=document.createElement('p');pm.style.cssText='font-size:12px;color:#64748b;margin:0 0 6px';pm.textContent=it.meta+(it.author?' ｜ 投稿: '+it.author:'');
+var pd=document.createElement('p');pd.style.cssText='font-size:13px;margin:0';pd.textContent=it.desc;
+topWrap.appendChild(top);topWrap.appendChild(h3);topWrap.appendChild(pm);topWrap.appendChild(pd);
+
+var acts=document.createElement('div');acts.className='acts';
+var jb=document.createElement('button');jb.type='button';
+jb.className=isJoined?'btn btn-ok':'btn';
+jb.textContent=(isJoined?'✅ 参加済み(':'👍 参加(')+totalCount+')';
+jb.onclick=(function(pid){return function(){toggleJoin(pid)}})(it.id);
+
+var cb=document.createElement('button');cb.type='button';cb.className='btn btn-sub';cb.textContent='💬 チャット';cb.onclick=(function(item){return function(){openC(item.id,item.title)}})(it);
+acts.appendChild(jb);acts.appendChild(cb);c.appendChild(topWrap);c.appendChild(acts);box.appendChild(c);
+}
 if(shown===0){var em2=document.createElement('div');em2.className='empty';em2.textContent='まだ投稿がありません。「＋ 新規投稿」から追加できます。';box.appendChild(em2)}
 }
+
+async function toggleJoin(id){
+if(busy)return;
+busy=true;
+var res=await sb.from('posts').select('joined_users,count').eq('id',id).single();
+var users=(res.data&&Array.isArray(res.data.joined_users))?res.data.joined_users.slice():new Array();
+var currentlyJoined=(users.indexOf(uMail)!==-1)||Boolean(localJoined[id]);
+if(!currentlyJoined){
+if(users.indexOf(uMail)===-1)users.push(uMail);
+localJoined[id]=true;
+}else{
+users=users.filter(function(x){return x!==uMail});
+delete localJoined[id];
+}
+localStorage.setItem('ch_joined',JSON.stringify(localJoined));
+await sb.from('posts').update({joined_users:users,count:users.length}).eq('id',id);
+await loadPosts();
+busy=false;
+}
+
 async function editIt(id){for(var i=0;i<data.length;i++){if(data[i].id===id){if(!canEdit(data[i].author))return alert('編集権限がありません');var nt=prompt('タイトル・団体名を編集:',data[i].title);if(nt===null)return;var nm=prompt('日時・場所を編集:',data[i].meta);if(nm===null)return;var nd=prompt('詳細説明を編集:',data[i].desc);if(nd===null)return;await sb.from('posts').update({title:nt.trim()||data[i].title,meta:nm.trim()||data[i].meta,desc:nd.trim()||data[i].desc}).eq('id',id);loadPosts();break}}}
 async function delIt(id){for(var i=0;i<data.length;i++){if(data[i].id===id&&!canEdit(data[i].author))return alert('削除権限がありません')}if(confirm('削除しますか？')){await sb.from('posts').delete().eq('id',id);loadPosts()}}
 function delDm(id){if(confirm('リストから削除しますか？')){dms=dms.filter(function(x){return x.id!==id});localStorage.setItem('ch_dms',JSON.stringify(dms));draw()}}
-async function joinIt(id,cnt){await sb.from('posts').update({count:cnt+1}).eq('id',id);loadPosts()}
 function openC(id,label){cid=id;el('cTitle').textContent='💬 '+label;el('cModal').style.display='flex';drawC()}
 el('bCloseC').onclick=function(){el('cModal').style.display='none';cid=null};
 el('bSend').onclick=sendC;el('cTxt').onkeydown=function(e){if(e.key==='Enter')sendC()};
 async function sendC(){var txt=el('cTxt').value.trim();if(!txt||!cid)return;el('cTxt').value='';await sb.from('messages').insert([{room_id:cid,sender:uMail,text:txt}]);drawC()}
-async function drawC(){if(!cid)return;var log=el('cLog');var res=await sb.from('messages').select('*').eq('room_id',cid).order('id',{ascending:true});var msgs=res.data||new Array();log.innerHTML='';for(var i=0;i<msgs.length;i++){var d=document.createElement('div');var isMe=(msgs[i].sender===uMail);d.className='msg '+(isMe?'me':'other');d.textContent=(isMe?'':(msgs[i].sender==='system'?'':msgs[i].sender+': '))+msgs[i].text;log.appendChild(d)}log.scrollTop=log.scrollHeight}
-setInterval(function(){if(uMail&&tab!=='dm')loadPosts();if(cid)drawC()},4000);
+async function drawC(){if(!cid)return;var log=el('cLog');var res=await sb.from('messages').select().eq('room_id',cid).order('id',{ascending:true});var msgs=res.data||new Array();log.innerHTML='';for(var i=0;i<msgs.length;i++){var d=document.createElement('div');var isMe=(msgs[i].sender===uMail);d.className='msg '+(isMe?'me':'other');d.textContent=(isMe?'':(msgs[i].sender==='system'?'':msgs[i].sender+': '))+msgs[i].text;log.appendChild(d)}log.scrollTop=log.scrollHeight}
+setInterval(function(){if(uMail&&tab!=='dm'&&!busy)loadPosts();if(cid)drawC()},4000);
 </script>
 </body>
 </html>
+
