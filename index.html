@@ -358,7 +358,6 @@ el('bNewDm').onclick = async function() {
 };
 
 el('kw').oninput = draw;
-
 function draw() {
   var cur = uMail.trim().toLowerCase();
 
@@ -476,3 +475,166 @@ function draw() {
     pd.textContent = it.desc;
 
     topWrap.appendChild(top);
+    topWrap.appendChild(h3);
+    topWrap.appendChild(pm);
+    topWrap.appendChild(pd);
+
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    var jb = document.createElement('button');
+    jb.type = 'button';
+    jb.className = isJoined ? 'btn btn-ok' : 'btn';
+    jb.textContent = (isJoined ? '✅ 参加済み (' : '👍 参加する (') + totalCount + ')';
+    jb.onclick = (function(pid) { return function() { toggleJoin(pid); }; })(it.id);
+
+    var cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'btn btn-sub';
+    cb.textContent = '💬 チャット';
+    cb.onclick = (function(item) { return function() { openC(item.id, item.title); }; })(it);
+
+    acts.appendChild(jb);
+    acts.appendChild(cb);
+    c.appendChild(topWrap);
+    c.appendChild(acts);
+    box.appendChild(c);
+  }
+
+  if (shown === 0) {
+    var em2 = document.createElement('div');
+    em2.className = 'empty';
+    em2.textContent = 'まだ投稿がありません。「＋ 新規投稿」から最初の投稿を作成できます。';
+    box.appendChild(em2);
+  }
+}
+
+async function toggleJoin(id) {
+  if (busy) return;
+  busy = true;
+  var res = await sb.from('posts').select('joined_users,count').eq('id', id).single();
+  var users = (res.data && Array.isArray(res.data.joined_users)) ? res.data.joined_users.slice() : new Array();
+  var currentlyJoined = (users.indexOf(uMail) !== -1) || Boolean(localJoined[id]);
+
+  if (!currentlyJoined) {
+    if (users.indexOf(uMail) === -1) users.push(uMail);
+    localJoined[id] = true;
+  } else {
+    users = users.filter(function(x) { return x !== uMail; });
+    delete localJoined[id];
+  }
+  localStorage.setItem('ch_joined', JSON.stringify(localJoined));
+  await sb.from('posts').update({ joined_users: users, count: users.length }).eq('id', id);
+  await loadPosts(true);
+  busy = false;
+}
+
+async function editIt(id) {
+  for (var i = 0; i < data.length; i++) {
+    if (data[i].id === id) {
+      if (!canEdit(data[i].author)) return alert('編集権限がありません');
+      var nt = prompt('タイトル・団体名を編集:', data[i].title);
+      if (nt === null) return;
+      var nm = prompt('日時・場所を編集:', data[i].meta);
+      if (nm === null) return;
+      var nd = prompt('詳細説明を編集:', data[i].desc);
+      if (nd === null) return;
+      await sb.from('posts').update({
+        title: nt.trim() || data[i].title,
+        meta: nm.trim() || data[i].meta,
+        desc: nd.trim() || data[i].desc
+      }).eq('id', id);
+      loadPosts(true);
+      break;
+    }
+  }
+}
+
+async function delIt(id) {
+  for (var i = 0; i < data.length; i++) {
+    if (data[i].id === id && !canEdit(data[i].author)) return alert('削除権限がありません');
+  }
+  if (confirm('この投稿を削除しますか？')) {
+    await sb.from('posts').delete().eq('id', id);
+    loadPosts(true);
+  }
+}
+
+function hideDm(id) {
+  if (confirm('このチャットを自分のリストから非表示にしますか？')) {
+    hiddenDms[id] = true;
+    localStorage.setItem('ch_hidden_dms', JSON.stringify(hiddenDms));
+    draw();
+  }
+}
+
+function openC(id, label) {
+  cid = id;
+  lastChatHash = '';
+  el('cTitle').textContent = '💬 ' + label;
+  el('cModal').style.display = 'flex';
+  drawC(true);
+}
+
+el('bCloseC').onclick = function() {
+  el('cModal').style.display = 'none';
+  cid = null;
+};
+
+el('bSend').onclick = sendC;
+el('cTxt').onkeydown = function(e) {
+  if (e.key === 'Enter' && !e.isComposing) {
+    e.preventDefault();
+    sendC();
+  }
+};
+
+async function sendC() {
+  if (sendingMsg) return;
+  var txt = el('cTxt').value.trim();
+  if (!txt || !cid) return;
+
+  sendingMsg = true;
+  el('bSend').disabled = true;
+  el('cTxt').value = '';
+  await sb.from('messages').insert(new Array({ room_id: cid, sender: uMail, text: txt }));
+  await drawC(true);
+  el('bSend').disabled = false;
+  sendingMsg = false;
+}
+
+async function drawC(forceScroll) {
+  if (!cid) return;
+  var log = el('cLog');
+  var res = await sb.from('messages').select().eq('room_id', cid).order('id', { ascending: true });
+  var msgs = res.data || new Array();
+  var newChatHash = JSON.stringify(msgs);
+
+  if (!forceScroll && newChatHash === lastChatHash) return;
+  lastChatHash = newChatHash;
+
+  log.innerHTML = '';
+  for (var i = 0; i < msgs.length; i++) {
+    var d = document.createElement('div');
+    var isMe = (msgs[i].sender === uMail);
+    d.className = 'msg ' + (isMe ? 'me' : 'other');
+
+    if (!isMe && msgs[i].sender !== 'system') {
+      var sSpan = document.createElement('span');
+      sSpan.className = 'msg-sender';
+      sSpan.textContent = msgs[i].sender;
+      d.appendChild(sSpan);
+    }
+    var txtNode = document.createTextNode(msgs[i].text);
+    d.appendChild(txtNode);
+    log.appendChild(d);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+setInterval(function() {
+  if (uMail && !busy) loadPosts(false);
+  if (cid) drawC(false);
+}, 4000);
+</script>
+</body>
+</html>
