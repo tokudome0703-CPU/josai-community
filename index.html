@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>城西大学 学内コミュニティ</title>
-<script>
-document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2"></scr'+'ipt>');
-</script>
-<style>
+[!DOCTYPE html]
+[html lang="ja"]
+[head]
+[meta charset="UTF-8"]
+[meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"]
+[title]城西大学 学内コミュニティ[/title]
+[script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"][/script]
+[style]
   * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; line-height: 1.5; }
   .center { display: flex; justify-content: center; align-items: center; min-height: 100dvh; padding: 20px; }
@@ -80,451 +78,48 @@ document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase
   .ai-in textarea { margin: 0; flex: 1; padding: 10px 12px; resize: none; height: 46px; font-size: 14px; }
   .ai-in .btn { width: auto; padding: 0 18px; }
   .ai-foot { text-align: center; font-size: 11px; color: #94a3b8; padding: 8px; background: #f8fafc; border-top: 1px solid #f1f5f9; }
-</style>
-</head>
-<body>
-<div id="s1" class="center">
-  <div class="box">
-    <h2>🎓 城西大学コミュニティ</h2>
-    <div class="hint">城西大学のメールアドレス限定です<br>例：<code>〇〇@josai.ac.jp</code> / <code>〇〇@st.josai.ac.jp</code></div>
-    <input type="email" id="mail" placeholder="〇〇@josai.ac.jp" autocomplete="email">
-    <button type="button" class="btn" id="b1">認証コードを送信</button>
-    <div class="err" id="e1"></div>
-  </div>
-</div>
+[/style]
+[/head]
+[body]
+[div id="s1" class="center"]
+  [div class="box"]
+    [h2]🎓 城西大学コミュニティ[/h2]
+    [div class="hint"]城西大学のメールアドレス限定です[br]例：[code]〇〇@josai.ac.jp[/code] / [code]〇〇@st.josai.ac.jp[/code][/div]
+    [input type="email" id="mail" placeholder="〇〇@josai.ac.jp" autocomplete="email"]
+    [button type="button" class="btn" id="b1"]認証コードを送信[/button]
+    [div class="err" id="e1"][/div]
+  [/div]
+[/div]
 
-<div id="s2" class="center" style="display:none">
-  <div class="box">
-    <h2>📩 認証コード入力</h2>
-    <p style="font-size:13px;color:#475569"><b id="showM"></b> に送信しました</p>
-    <div class="hint">試作用コード：<code>123456</code></div>
-    <input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="123456">
-    <button type="button" class="btn" id="b2">ログインする</button>
-    <button type="button" class="btn btn-sub" id="bBack" style="margin-top:8px">戻る</button>
-    <div class="err" id="e2"></div>
-  </div>
-</div>
+[div id="s2" class="center" style="display:none"]
+  [div class="box"]
+    [h2]📩 認証コード入力[/h2]
+    [p style="font-size:13px;color:#475569"][b id="showM"][/b] に送信しました[/p]
+    [div class="hint"]試作用コード：[code]123456[/code][/div]
+    [input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="123456"]
+    [button type="button" class="btn" id="b2"]ログインする[/button]
+    [button type="button" class="btn btn-sub" id="bBack" style="margin-top:8px"]戻る[/button]
+    [div class="err" id="e2"][/div]
+  [/div]
+[/div]
 
-<div id="s3" style="display:none">
-  <header>
-    <b>🎓 城西大学コミュニティ</b>
-    <div class="user-bar">
-      <span id="uLab"></span>
-      <button type="button" id="bOut">ログアウト</button>
-    </div>
-  </header>
+[div id="s3" style="display:none"]
+  [header]
+    [b]🎓 城西大学コミュニティ[/b]
+    [div class="user-bar"]
+      [span id="uLab"][/span]
+      [button type="button" id="bOut"]ログアウト[/button]
+    [/div]
+  [/header]
 
-  <div class="wrap">
-    <div class="tabs">
-      <button type="button" class="tab active" data-t="event">📅 学内イベント</button>
-      <button type="button" class="tab" data-t="club">🏫 学生団体</button>
-      <button type="button" class="tab" data-t="match">🤝 仲間募集</button>
-      <button type="button" class="tab" data-t="dm">💌 個人チャット</button>
-      <button type="button" class="tab ai-tab" data-t="ai">💬 質問型AI</button>
-    </div>
+  [div class="wrap"]
+    [div class="tabs"]
+      [button type="button" class="tab active" data-t="event"]📅 学内イベント[/button]
+      [button type="button" class="tab" data-t="club"]🏫 学生団体[/button]
+      [button type="button" class="tab" data-t="match"]🤝 仲間募集[/button]
+      [button type="button" class="tab" data-t="dm"]💌 個人チャット[/button]
+      [button type="button" class="tab ai-tab" data-t="ai"]💬 質問型AI[/button]
+    [/div]
 
-    <div id="postSec">
-      <div class="search-row">
-        <input type="text" id="kw" placeholder="🔍 キーワード検索...">
-        <button type="button" class="btn btn-ok" id="bForm">＋ 新規投稿</button>
-      </div>
-      <div id="fArea" class="box" style="max-width:none;text-align:left;margin-bottom:16px;display:none">
-        <b style="font-size:15px">📝 新しい投稿を作成</b>
-        <select id="inT">
-          <option value="event">📅 学内イベント</option>
-          <option value="club">🏫 学生団体</option>
-          <option value="match">🤝 仲間募集</option>
-        </select>
-        <input type="text" id="inTitle" placeholder="タイトル・団体名">
-        <input type="text" id="inMeta" placeholder="日時・場所（例：毎週水曜 16:30〜 23号館）">
-        <textarea id="inDesc" rows="3" placeholder="詳細説明を入力してください"></textarea>
-        <div style="display:flex;gap:8px;margin-top:6px">
-          <button type="button" class="btn btn-sub" id="bCancelPost">キャンセル</button>
-          <button type="button" class="btn" id="bAdd">公開する</button>
-        </div>
-      </div>
-      <div class="grid" id="list"></div>
-    </div>
-
-    <div id="dmSec" style="display:none">
-      <div class="box" style="max-width:none;text-align:left;margin-bottom:16px">
-        <b style="font-size:15px">👤 新しい個人チャットを始める</b>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <input type="text" id="dmName" placeholder="相手の表示名（例：佐藤 花子）" style="flex:1;min-width:150px;margin:0">
-          <input type="email" id="dmMail" placeholder="相手の大学メール（〇〇@josai.ac.jp）" style="flex:1;min-width:190px;margin:0">
-          <button type="button" class="btn btn-ok" id="bNewDm" style="width:auto;padding:12px 18px">開始</button>
-        </div>
-        <div class="err" id="eDm"></div>
-      </div>
-      <div id="dmList"></div>
-    </div>
-
-    <div id="aiSec" style="display:none">
-      <div class="ai-modes">
-        <div class="ai-mode-card active" id="modeThink">
-          <b>🧠 THINK</b>
-          <span>自分の考えを整理し、深める。</span>
-        </div>
-        <div class="ai-mode-card" id="modeChallenge">
-          <b>⚡ CHALLENGE</b>
-          <span>新しい視点や反対意見に挑戦する。</span>
-        </div>
-      </div>
-      <div class="ai-panel">
-        <div class="ai-head">
-          <div class="ai-head-title">💬 SOCRATIC AI <span id="aiModeBadge" style="font-size:11px;background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:999px">THINKモード</span></div>
-          <button type="button" id="bAiReset" style="background:#e2e8f0;border:none;color:#334155;font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer">リセット</button>
-        </div>
-        <p class="ai-sub">AIに質問してみよう。AIはすぐに答えを教えるのではなく、あなたの考えを引き出す質問を返します。</p>
-        <div class="ai-log" id="aiLog"></div>
-        <div class="ai-chips">
-          <span class="ai-chip" data-q="I was sleeping when he called me. 翻訳して">例1：英語の翻訳</span>
-          <span class="ai-chip" data-q="ド・モアブルの定理ってなんだっけ？教えて">例2：数学の定理</span>
-          <span class="ai-chip" data-q="AI時代における大学の役割についてレポートを書きたい">例3：レポート構成</span>
-        </div>
-        <div class="ai-in">
-          <textarea id="aiTxt" placeholder="今、考えていることや疑問を入力してね"></textarea>
-          <button type="button" class="btn" id="bAiSend">送信</button>
-        </div>
-        <div class="ai-foot">JOSAI INTELLIGENCE | Learn to think, not just to answer.</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="cModal" class="m-bg">
-  <div class="c-box">
-    <div class="c-head">
-      <b id="cTitle">💬 個別チャット</b>
-      <button type="button" id="bCloseC" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:4px">✕</button>
-    </div>
-    <div class="c-log" id="cLog"></div>
-    <div class="c-in">
-      <input type="text" id="cTxt" placeholder="メッセージを入力...">
-      <button type="button" class="btn" id="bSend">送信</button>
-    </div>
-  </div>
-</div>
-<script>
-var sb = window.supabase.createClient('https://' + 'vztubcokneznovvydnmp' + '.supabase.co', 'sb_publishable_oJaJpcGS6ayXwoVUcGecYA_ZHPYM83U');
-var ADMIN_MAILS = new Array('tokudome@josai.ac.jp', 'tokudome@st.josai.ac.jp');
-var tab = 'event';
-var uMail = localStorage.getItem('ch_user') || '';
-var data = new Array();
-var lastDataHash = '';
-var lastChatHash = '';
-var localJoined = JSON.parse(localStorage.getItem('ch_joined') || '{}');
-var hiddenDms = JSON.parse(localStorage.getItem('ch_hidden_dms') || '{}');
-var cid = null;
-var busy = false;
-var sendingMsg = false;
-var ALLOWED = new Array('@josai.ac.jp', '@st.josai.ac.jp');
-
-function isJosaiMail(m) {
-  var email = m.trim().toLowerCase(), at = email.indexOf('@');
-  if (at <= 0) return false;
-  for (var i = 0; i < ALLOWED.length; i++) {
-    var d = ALLOWED[i];
-    if (email.slice(-d.length) === d && email.length > d.length) return true;
-  }
-  return false;
-}
-
-function canEdit(author) {
-  var cur = uMail.trim().toLowerCase();
-  if (!cur) return false;
-  return (author && author.toLowerCase() === cur) || ADMIN_MAILS.indexOf(cur) !== -1;
-}
-
-function el(id) { return document.getElementById(id); }
-
-async function loadPosts(forceDraw) {
-  var res = await sb.from('posts').select().order('id', { ascending: false });
-  if (res.data) {
-    var newHash = JSON.stringify(res.data);
-    if (forceDraw || newHash !== lastDataHash) {
-      lastDataHash = newHash;
-      data = res.data;
-      draw();
-    }
-  }
-}
-
-if (uMail) {
-  el('s1').style.display = 'none';
-  el('s3').style.display = 'block';
-  el('uLab').textContent = uMail;
-  loadPosts(true);
-}
-
-el('b1').onclick = function() {
-  var m = el('mail').value.trim().toLowerCase();
-  if (!isJosaiMail(m)) {
-    el('e1').textContent = '城西大学のメールアドレス（@josai.ac.jp / @st.josai.ac.jp）のみ利用できます';
-    return;
-  }
-  el('e1').textContent = '';
-  uMail = m;
-  el('showM').textContent = m;
-  el('s1').style.display = 'none';
-  el('s2').style.display = 'flex';
-};
-
-el('bBack').onclick = function() {
-  el('s2').style.display = 'none';
-  el('s1').style.display = 'flex';
-};
-
-el('b2').onclick = function() {
-  if (el('code').value.trim() !== '123456') {
-    el('e2').textContent = '認証コードが正しくありません（試作用コード：123456）';
-    return;
-  }
-  localStorage.setItem('ch_user', uMail);
-  el('s2').style.display = 'none';
-  el('s3').style.display = 'block';
-  el('uLab').textContent = uMail;
-  loadPosts(true);
-};
-
-el('bOut').onclick = function() {
-  if (!confirm('ログアウトしますか？')) return;
-  localStorage.removeItem('ch_user');
-  uMail = '';
-  el('s3').style.display = 'none';
-  el('s1').style.display = 'flex';
-};
-
-var ts = document.querySelectorAll('.tab');
-for (var i = 0; i < ts.length; i++) {
-  ts[i].onclick = function() {
-    for (var j = 0; j < ts.length; j++) ts[j].classList.remove('active');
-    this.classList.add('active');
-    tab = this.getAttribute('data-t');
-    el('postSec').style.display = (tab === 'event' || tab === 'club' || tab === 'match') ? 'block' : 'none';
-    el('dmSec').style.display = (tab === 'dm') ? 'block' : 'none';
-    el('aiSec').style.display = (tab === 'ai') ? 'block' : 'none';
-    if (tab === 'ai') {
-      initAiChat();
-    } else {
-      draw();
-    }
-  };
-}
-
-el('bForm').onclick = function() {
-  el('fArea').style.display = (el('fArea').style.display === 'none') ? 'block' : 'none';
-};
-el('bCancelPost').onclick = function() {
-  el('fArea').style.display = 'none';
-};
-
-el('bAdd').onclick = async function() {
-  var btn = el('bAdd');
-  var t = el('inTitle').value.trim(), d = el('inDesc').value.trim();
-  if (!t || !d) return alert('タイトルと詳細を入力してください');
-
-  btn.disabled = true;
-  btn.textContent = '公開中...';
-  var id = 'p_' + Date.now();
-  var res = await sb.from('posts').insert(new Array({
-    id: id,
-    type: el('inT').value,
-    title: t,
-    meta: el('inMeta').value.trim() || '学内',
-    desc: d,
-    author: uMail,
-    count: 1,
-    joined_users: new Array(uMail)
-  }));
-
-  if (res.error) {
-    btn.disabled = false;
-    btn.textContent = '公開する';
-    return alert('投稿エラー: ' + res.error.message);
-  }
-
-  localJoined[id] = true;
-  localStorage.setItem('ch_joined', JSON.stringify(localJoined));
-  await sb.from('messages').insert(new Array({
-    room_id: id,
-    sender: 'system',
-    text: 'こんにちは！「' + t + '」について気軽にメッセージしてください！'
-  }));
-
-  el('inTitle').value = '';
-  el('inMeta').value = '';
-  el('inDesc').value = '';
-  el('fArea').style.display = 'none';
-  btn.disabled = false;
-  btn.textContent = '公開する';
-  loadPosts(true);
-};
-
-el('bNewDm').onclick = async function() {
-  var btn = el('bNewDm');
-  var n = el('dmName').value.trim();
-  var m = el('dmMail').value.trim().toLowerCase();
-  var cur = uMail.trim().toLowerCase();
-
-  if (!n) { el('eDm').textContent = '相手の表示名を入力してください'; return; }
-  if (!isJosaiMail(m)) { el('eDm').textContent = '城西大学のメールアドレス（@josai.ac.jp / @st.josai.ac.jp）を入力してください'; return; }
-  if (m === cur) { el('eDm').textContent = '自分自身のメールアドレスには送信できません'; return; }
-  el('eDm').textContent = '';
-
-  var pair = new Array(cur, m).sort().join('_');
-  var id = 'dm_' + pair;
-
-  if (hiddenDms[id]) {
-    delete hiddenDms[id];
-    localStorage.setItem('ch_hidden_dms', JSON.stringify(hiddenDms));
-  }
-
-  var existing = null;
-  for (var i = 0; i < data.length; i++) {
-    if (data[i].id === id) { existing = data[i]; break; }
-  }
-
-  if (!existing) {
-    btn.disabled = true;
-    btn.textContent = '作成中...';
-    var res = await sb.from('posts').insert(new Array({
-      id: id,
-      type: 'dm',
-      title: n,
-      meta: m,
-      desc: cur + ' と ' + m + ' の個人チャット',
-      author: cur,
-      count: 2,
-      joined_users: new Array(cur, m)
-    }));
-    btn.disabled = false;
-    btn.textContent = '開始';
-
-    if (res.error) {
-      el('eDm').textContent = 'チャット作成エラー: ' + res.error.message;
-      return;
-    }
-    await loadPosts(true);
-  } else {
-    draw();
-  }
-
-  el('dmName').value = '';
-  el('dmMail').value = '';
-  openC(id, n + '（' + m + '）');
-};
-
-el('kw').oninput = draw;
-function draw() {
-  var cur = uMail.trim().toLowerCase();
-  if (tab === 'ai') return;
-
-  if (tab === 'dm') {
-    var dl = el('dmList');
-    dl.innerHTML = '';
-    var myDms = new Array();
-    for (var dIdx = 0; dIdx < data.length; dIdx++) {
-      var item = data[dIdx];
-      if (item.type !== 'dm') continue;
-      if (hiddenDms[item.id]) continue;
-      var members = Array.isArray(item.joined_users) ? item.joined_users : new Array();
-      if (members.indexOf(cur) !== -1 || item.author === cur || item.meta === cur) {
-        myDms.push(item);
-      }
-    }
-
-    if (myDms.length === 0) {
-      var em = document.createElement('div');
-      em.className = 'empty';
-      em.textContent = 'まだ個人チャットがありません。上の欄から相手を追加するか、相手からメッセージが届くとここに自動表示されます。';
-      dl.appendChild(em);
-      return;
-    }
-
-    for (var x = 0; x < myDms.length; x++) {
-      var dm = myDms[x];
-      var isCreator = (dm.author && dm.author.toLowerCase() === cur);
-      var partnerMail = isCreator ? dm.meta : dm.author;
-      var displayName = isCreator ? dm.title : (partnerMail + ' さんからのチャット');
-
-      var row = document.createElement('div');
-      row.className = 'dm-row';
-      var info = document.createElement('div');
-      var b = document.createElement('b');
-      var sub = document.createElement('div');
-      b.textContent = '👤 ' + displayName;
-      sub.style.cssText = 'font-size:12px;color:#64748b;word-break:break-all';
-      sub.textContent = partnerMail;
-      info.appendChild(b);
-      info.appendChild(sub);
-
-      var btns = document.createElement('div');
-      btns.style.cssText = 'display:flex;gap:6px;flex-shrink:0';
-      var ob = document.createElement('button');
-      ob.type = 'button';
-      ob.className = 'btn';
-      ob.style.cssText = 'width:auto;padding:8px 12px;font-size:13px';
-      ob.textContent = '💬 開く';
-      ob.onclick = (function(rid, label) { return function() { openC(rid, label); }; })(dm.id, displayName);
-
-      var db = document.createElement('button');
-      db.type = 'button';
-      db.className = 'del';
-      db.textContent = '非表示';
-      db.onclick = (function(tid) { return function() { hideDm(tid); }; })(dm.id);
-
-      btns.appendChild(ob);
-      btns.appendChild(db);
-      row.appendChild(info);
-      row.appendChild(btns);
-      dl.appendChild(row);
-    }
-    return;
-  }
-
-  var k = el('kw').value.toLowerCase(), box = el('list'), shown = 0;
-  box.innerHTML = '';
-  for (var i = 0; i < data.length; i++) {
-    var it = data[i];
-    if (it.type !== tab) continue;
-    if (it.title.toLowerCase().indexOf(k) === -1 && it.desc.toLowerCase().indexOf(k) === -1) continue;
-    shown++;
-
-    var listUsers = Array.isArray(it.joined_users) ? it.joined_users : new Array();
-    var isJoined = (listUsers.indexOf(uMail) !== -1) || Boolean(localJoined[it.id]);
-    var totalCount = listUsers.length > 0 ? listUsers.length : (it.count || 1);
-
-    var c = document.createElement('div');
-    c.className = 'card';
-    var topWrap = document.createElement('div'), top = document.createElement('div');
-    top.className = 'top';
-    var tg = document.createElement('span');
-    tg.className = 'tag';
-    tg.textContent = '募集中';
-    top.appendChild(tg);
-
-    if (canEdit(it.author)) {
-      var ctrl = document.createElement('div');
-      ctrl.style.cssText = 'display:flex;gap:6px';
-      var edB = document.createElement('button');
-      edB.type = 'button';
-      edB.className = 'edit';
-      edB.textContent = '編集';
-      edB.onclick = (function(pid) { return function() { editIt(pid); }; })(it.id);
-
-      var dlB = document.createElement('button');
-      dlB.type = 'button';
-      dlB.className = 'del';
-      dlB.textContent = '削除';
-      dlB.onclick = (function(pid) { return function() { delIt(pid); }; })(it.id);
-
-      ctrl.appendChild(edB);
-      ctrl.appendChild(dlB);
-      top.appendChild(ctrl);
-    }
-
-    var h3 = document.createElement('h3');
-    h3.textContent = it.title;
-    var pm = document.createElement('p');
-    pm.className = 'card-meta';
+    [div id="postSec"]
+      [div class="search-row"]
