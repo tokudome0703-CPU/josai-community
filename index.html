@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>城西大学 学内コミュニティ</title>
 <script>
-document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2"></scr'+'ipt>');
+document.write('\x3cscript src="https://jsdelivr.net"\x3e\x3c/script\x3e');
 </script>
 <style>
   * { box-sizing: border-box; }
@@ -23,7 +23,7 @@ document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase
   .btn:disabled { background: #94a3b8; cursor: not-allowed; }
   .btn-sub { background: #e2e8f0; color: #334155; }
   .btn-ok { background: #059669; }
-  header { background: #0f172a; color: #ffffff; padding: 14px 18px; display: flex; justify-content: center; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
+  header { background: #0f172a; color: #ffffff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
   header b { font-size: 1rem; }
   .user-bar { display: flex; align-items: center; gap: 8px; }
   #uLab { font-size: 11px; color: #cbd5e1; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -85,7 +85,7 @@ document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase
 <body>
 <div id="app"></div>
 <script>
-var HTML_PARTS = [
+var H = new Array(
   '\x3cdiv id="s1" class="center"\x3e\x3cdiv class="box"\x3e\x3ch2\x3e🎓 城西大学コミュニティ\x3c/h2\x3e',
   '\x3cdiv class="hint"\x3e城西大学のメールアドレス限定です\x3cbr\x3e例：\x3ccode\x3e〇〇@josai.ac.jp\x3c/code\x3e / \x3ccode\x3e〇〇@st.josai.ac.jp\x3c/code\x3e\x3c/div\x3e',
   '\x3cinput type="email" id="mail" placeholder="〇〇@josai.ac.jp" autocomplete="email"\x3e',
@@ -95,8 +95,8 @@ var HTML_PARTS = [
   '\x3cdiv class="hint"\x3e試作用コード：\x3ccode\x3e123456\x3c/code\x3e\x3c/div\x3e',
   '\x3cinput type="text" id="code" inputmode="numeric" maxlength="6" placeholder="123456"\x3e',
   '\x3cbutton type="button" class="btn" id="b2"\x3eログインする\x3c/button\x3e',
-  '\x3cbutton type="button" class="btn btn-sub" id="bBack" style="margin-top:8px"\x3e戻る\x3c/button\x3e',
-  '\x3cdiv class="err" id="e2"\x3e\x3c/div\x3e\x3c/div\x3e\x3c/div\x3e',
+  '\x3cbutton type="button" class="btn btn-sub" id="bBack" style="margin-top:8px"\x3e戻る\x3c/button\x3e\x3cdiv class="err" id="e2"\x3e\x3c/div\x3e\x3c/div\x3e\x3c/div\x3e',
   '\x3cdiv id="s3" style="display:none"\x3e\x3cheader\x3e\x3cb\x3e🎓 城西大学コミュニティ\x3c/b\x3e',
   '\x3cdiv class="user-bar"\x3e\x3cspan id="uLab"\x3e\x3c/span\x3e\x3cbutton type="button" id="bOut"\x3eログアウト\x3c/button\x3e\x3c/div\x3e\x3c/header\x3e',
   '\x3cdiv class="wrap"\x3e\x3cdiv class="tabs"\x3e',
+  '\x3cbutton type="button" class="tab active" data-t="event"\x3e📅 学内イベント\x3c/button\x3e',
