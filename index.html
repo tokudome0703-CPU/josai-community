@@ -2,78 +2,72 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>城西大学 学内コミュニティ</title>
-<script>
-document.write('\x3cscript src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2"\x3e\x3c/script\x3e');
-</script>
+<style>
+*{box-sizing:border-box}body{font-family:sans-serif;background:#f1f5f9;color:#0f172a;margin:0;line-height:1.5}
+.center{display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:20px}
+.box{background:#fff;padding:28px 24px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.08);width:100%;max-width:400px;text-align:center}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.hint{background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:10px;font-size:13px;color:#475569;text-align:left;margin-bottom:12px}
+.err{color:#dc2626;font-size:13px;font-weight:700;margin-top:8px;min-height:18px}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:700;cursor:pointer;background:#2563eb;color:#fff;font-size:14px}
+.btn-sub{background:#e2e8f0;color:#334155}.btn-ok{background:#059669}
+header{background:#0f172a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.wrap{max-width:860px;margin:16px auto;padding:0 14px 40px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
+.tab{background:#fff;border:1px solid #cbd5e1;color:#334155;padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap}
+.tab.active{background:#2563eb;border-color:#2563eb;color:#fff}.tab.ai-tab.active{background:#0f172a;border-color:#0f172a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:#fff;padding:16px;border-radius:14px;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between}
+.ai-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ai-mode-card{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:14px;cursor:pointer;text-align:left}
+.ai-mode-card.active{border-color:#2563eb;background:#eff6ff}
+.ai-panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
+.ai-head{padding:14px 16px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;background:#f8fafc}
+.ai-log{height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ai-bubble{max-width:85%;padding:11px 14px;border-radius:14px;font-size:14px;white-space:pre-wrap}
+.ai-bubble.user{align-self:flex-end;background:#fef2f2;border:1px solid #fecaca}
+.ai-bubble.bot{align-self:flex-start;background:#fffbeb;border:1px solid #fde68a}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.ai-chip{background:#f1f5f9;border:1px solid #cbd5e1;font-size:11px;padding:5px 10px;border-radius:999px;cursor:pointer}
+.ai-in{display:flex;gap:8px;padding:12px;border-top:1px solid #e2e8f0;background:#f8fafc}
+.m-bg{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;justify-content:center;align-items:center;padding:12px;z-index:50}
+.c-box{background:#fff;width:100%;max-width:440px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:80dvh}
+.c-head{background:#0f172a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.c-log{flex:1;padding:14px;overflow-y:auto;background:#f1f5f9;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:80%;padding:10px 13px;border-radius:14px;font-size:14px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:#2563eb;color:#fff}.msg.other{align-self:flex-start;background:#fff;border:1px solid #e2e8f0}
+.c-in{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #e2e8f0}
+</style>
 </head>
 <body>
+<div id="s1" class="center"><div class="box"><h2>🎓 城西大学コミュニティ</h2><div class="hint">城西大学のメール限定（@josai.ac.jp / @st.josai.ac.jp）</div><input type="email" id="mail" placeholder="〇〇@josai.ac.jp"><button type="button" class="btn" id="b1">認証コードを送信</button><div class="err" id="e1"></div></div></div>
+<div id="s2" class="center" style="display:none"><div class="box"><h2>📩 認証コード入力</h2><p><b id="showM"></b> に送信（試用コード：123456）</p><input type="text" id="code" maxlength="6" placeholder="123456"><button type="button" class="btn" id="b2">ログインする</button><button type="button" class="btn btn-sub" id="bBack" style="margin-top:8px">戻る</button><div class="err" id="e2"></div></div></div>
+<div id="s3" style="display:none"><header><b>🎓 城西大学コミュニティ</b><div><span id="uLab" style="font-size:11px;margin-right:8px"></span><button type="button" id="bOut">ログアウト</button></div></header>
+<div class="wrap"><div class="tabs"><button type="button" class="tab active" data-t="event">📅 イベント</button><button type="button" class="tab" data-t="club">🏫 団体</button><button type="button" class="tab" data-t="match">🤝 仲間募集</button><button type="button" class="tab" data-t="dm">💌 チャット</button><button type="button" class="tab ai-tab" data-t="ai">💬 質問型AI</button></div>
+<div id="postSec"><div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="kw" placeholder="🔍 検索..." style="margin:0"><button type="button" class="btn btn-ok" id="bForm" style="width:auto;white-space:nowrap">＋ 投稿</button></div>
+<div id="fArea" class="box" style="max-width:none;text-align:left;margin-bottom:16px;display:none"><select id="inT"><option value="event">📅 イベント</option><option value="club">🏫 団体</option><option value="match">🤝 仲間募集</option></select><input type="text" id="inTitle" placeholder="タイトル"><input type="text" id="inMeta" placeholder="日時・場所"><textarea id="inDesc" rows="3" placeholder="詳細"></textarea><div style="display:flex;gap:8px"><button type="button" class="btn btn-sub" id="bCancelPost">戻る</button><button type="button" class="btn" id="bAdd">公開</button></div></div><div class="grid" id="list"></div></div>
+<div id="dmSec" style="display:none"><div class="box" style="max-width:none;text-align:left;margin-bottom:16px"><input type="text" id="dmName" placeholder="相手の表示名"><input type="email" id="dmMail" placeholder="相手の大学メール"><button type="button" class="btn btn-ok" id="bNewDm">チャット開始</button><div class="err" id="eDm"></div></div><div id="dmList"></div></div>
+<div id="aiSec" style="display:none"><div class="ai-modes"><div class="ai-mode-card active" id="modeThink"><b>🧠 THINK</b><div style="font-size:12px;color:#475569">自分の考えを整理し、深める。</div></div><div class="ai-mode-card" id="modeChallenge"><b>⚡ CHALLENGE</b><div style="font-size:12px;color:#475569">新しい視点や反対意見に挑戦する。</div></div></div>
+<div class="ai-panel"><div class="ai-head"><b>💬 SOCRATIC AI (<span id="aiModeBadge">THINK</span>)</b><button type="button" id="bAiReset">リセット</button></div>
+<div class="ai-log" id="aiLog"></div><div class="ai-chips"><span class="ai-chip" data-q="I was sleeping when he called me. 翻訳して">例1：英語翻訳</span><span class="ai-chip" data-q="ド・モアブルの定理ってなんだっけ？">例2：数学の定理</span><span class="ai-chip" data-q="AI時代の大学教育についてレポートを書きたい">例3：レポート</span></div>
+<div class="ai-in"><textarea id="aiTxt" rows="2" placeholder="疑問や考えを入力..." style="margin:0"></textarea><button type="button" class="btn" id="bAiSend" style="width:auto">送信</button></div><div style="text-align:center;font-size:11px;color:#94a3b8;padding:6px">JOSAI INTELLIGENCE | Learn to think, not just to answer.</div></div></div></div></div>
+<div id="cModal" class="m-bg"><div class="c-box"><div class="c-head"><b id="cTitle">💬 チャット</b><button type="button" id="bCloseC" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div><div class="c-log" id="cLog"></div><div class="c-in"><input type="text" id="cTxt" placeholder="メッセージ..." style="margin:0"><button type="button" class="btn" id="bSend" style="width:auto">送信</button></div></div></div>
 <script>
-var B64 = [
-  "PHN0eWxlPg==",
-  "KiB7IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IH0=",
-  "Ym9keSB7IGZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICJTZWdvZSBVSSIsIFJvYm90bywgc2Fucy1zZXJpZjsgYmFja2dyb3VuZDogI2YxZjVmOTsgY29sb3I6ICMwZjE3MmE7IG1hcmdpbjogMDsgbGluZS1oZWlnaHQ6IDEuNTsgfQ==",
-  "LmNlbnRlciB7IGRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogY2VudGVyOyBhbGlnbi1pdGVtczogY2VudGVyOyBtaW4taGVpZ2h0OiAxMDBkdmg7IHBhZGRpbmc6IDIwcHg7IH0=",
-  "LmJveCB7IGJhY2tncm91bmQ6ICNmZmZmZmY7IHBhZGRpbmc6IDI4cHggMjRweDsgYm9yZGVyLXJhZGl1czogMTZweDsgYm94LXNoYWRvdzogMCAxMHB4IDI1cHggLTVweCByZ2JhKDE1LCAyMywgNDIsIDAuMDgpOyB3aWR0aDogMTAwJTsgbWF4LXdpZHRoOiA0MDBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB9",
-  "LmJveCBoMiB7IG1hcmdpbjogMCAwIDEycHg7IGZvbnQtc2l6ZTogMS4yNXJlbTsgY29sb3I6ICMxZTI5M2I7IH0=",
-  "aW5wdXQsIHNlbGVjdCwgdGV4dGFyZWEgeyB3aWR0aDogMTAwJTsgcGFkZGluZzogMTJweDsgbWFyZ2luOiA4cHggMDsgYm9yZGVyOiAxcHggc29saWQgI2NiZDVlMTsgYm9yZGVyLXJhZGl1czogMTBweDsgZm9udC1zaXplOiAxNnB4OyBmb250LWZhbWlseTogaW5oZXJpdDsgYmFja2dyb3VuZDogI2ZmZmZmZjsgb3V0bGluZTogbm9uZTsgfQ==",
-  "aW5wdXQ6Zm9jdXMsIHNlbGVjdDpmb2N1cywgdGV4dGFyZWE6Zm9jdXMgeyBib3JkZXItY29sb3I6ICMyNTYzZWI7IGJveC1zaGFkb3c6IDAgMCAwIDNweCByZ2JhKDM3LCA5OSwgMjM1LCAwLjEyKTsgfQ==",
-  "LmhpbnQgeyBiYWNrZ3JvdW5kOiAjZjhmYWZjOyBib3JkZXI6IDFweCBzb2xpZCAjZTJlOGYwOyBwYWRkaW5nOiAxMHB4IDEycHg7IGJvcmRlci1yYWRpdXM6IDEwcHg7IGZvbnQtc2l6ZTogMTNweDsgY29sb3I6ICM0NzU1Njk7IHRleHQtYWxpZ246IGxlZnQ7IG1hcmdpbi1ib3R0b206IDEycHg7IH0=",
-  "LmhpbnQgY29kZSB7IGJhY2tncm91bmQ6ICNlMmU4ZjA7IHBhZGRpbmc6IDJweCA1cHg7IGJvcmRlci1yYWRpdXM6IDRweDsgZm9udC1mYW1pbHk6IHVpLW1vbm9zcGFjZSwgbW9ub3NwYWNlOyBjb2xvcjogIzBmMTcyYTsgfQ==",
-  "LmVyciB7IGNvbG9yOiAjZGMyNjI2OyBmb250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiA2MDA7IG1hcmdpbi10b3A6IDhweDsgbWluLWhlaWdodDogMThweDsgfQ==",
-  "LmJ0biB7IHdpZHRoOiAxMDAlOyBwYWRkaW5nOiAxMnB4IDE2cHg7IGJvcmRlcjogbm9uZTsgYm9yZGVyLXJhZGl1czogMTBweDsgZm9udC13ZWlnaHQ6IDcwMDsgY3Vyc29yOiBwb2ludGVyOyBiYWNrZ3JvdW5kOiAjMjU2M2ViOyBjb2xvcjogI2ZmZmZmZjsgZm9udC1zaXplOiAxNHB4OyB9",
-  "LmJ0bjpob3ZlciB7IGJhY2tncm91bmQ6ICMxZDRlZDg7IH0=",
-  "LmJ0bjpkaXNhYmxlZCB7IGJhY2tncm91bmQ6ICM5NGEzYjg7IGN1cnNvcjogbm90LWFsbG93ZWQ7IH0=",
-  "LmJ0bi1zdWIgeyBiYWNrZ3JvdW5kOiAjZTJlOGYwOyBjb2xvcjogIzMzNDE1NTsgfQ==",
-  "LmJ0bi1vayB7IGJhY2tncm91bmQ6ICMwNTk2Njk7IH0=",
-  "aGVhZGVyIHsgYmFja2dyb3VuZDogIzBmMTcyYTsgY29sb3I6ICNmZmZmZmY7IHBhZGRpbmc6IDE0cHggMThweDsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczogY2VudGVyOyBwb3NpdGlvbjogc3RpY2t5OyB0b3A6IDA7IHotaW5kZXg6IDIwOyB9",
-  "aGVhZGVyIGIgeyBmb250LXNpemU6IDFyZW07IH0=",
-  "LnVzZXItYmFyIHsgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA4cHg7IH0=",
-  "I3VMYWIgeyBmb250LXNpemU6IDExcHg7IGNvbG9yOiAjY2JkNWUxOyBtYXgtd2lkdGg6IDE0MHB4OyBvdmVyZmxvdzogaGlkZGVuOyB0ZXh0LW92ZXJmbG93OiBlbGxpcHNpczsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgfQ==",
-  "I2JPdXQgeyBiYWNrZ3JvdW5kOiByZ2JhKDI1NSwyNTUsMjU1LDAuMTIpOyBjb2xvcjogI2ZmZjsgYm9yZGVyOiAxcHggc29saWQgcmdiYSgyNTUsMjU1LDI1NSwwLjIpOyBwYWRkaW5nOiA1cHggMTBweDsgYm9yZGVyLXJhZGl1czogNnB4OyBmb250LXNpemU6IDEycHg7IGN1cnNvcjogcG9pbnRlcjsgfQ==",
-  "LndyYXAgeyBtYXgtd2lkdGg6IDg2MHB4OyBtYXJnaW46IDE2cHggYXV0bzsgcGFkZGluZzogMCAxNHB4IDQwcHg7IH0=",
-  "LnRhYnMgeyBkaXNwbGF5OiBmbGV4OyBnYXA6IDhweDsgbWFyZ2luLWJvdHRvbTogMTZweDsgb3ZlcmZsb3cteDogYXV0bzsgcGFkZGluZy1ib3R0b206IDRweDsgfQ==",
-  "LnRhYiB7IGJhY2tncm91bmQ6ICNmZmZmZmY7IGJvcmRlcjogMXB4IHNvbGlkICNjYmQ1ZTE7IGNvbG9yOiAjMzM0MTU1OyBwYWRkaW5nOiA5cHggMTVweDsgYm9yZGVyLXJhZGl1czogOTk5cHg7IGZvbnQtd2VpZ2h0OiA3MDA7IGN1cnNvcjogcG9pbnRlcjsgZm9udC1zaXplOiAxM3B4OyB3aGl0ZS1zcGFjZTogbm93cmFwOyBmbGV4LXNocmluazogMDsgfQ==",
-  "LnRhYi5hY3RpdmUgeyBiYWNrZ3JvdW5kOiAjMjU2M2ViOyBib3JkZXItY29sb3I6ICMyNTYzZWI7IGNvbG9yOiAjZmZmZmZmOyB9",
-  "LnRhYi5haS10YWIuYWN0aXZlIHsgYmFja2dyb3VuZDogIzBmMTcyYTsgYm9yZGVyLWNvbG9yOiAjMGYxNzJhOyBjb2xvcjogI2ZmZmZmZjsgfQ==",
-  "LnNlYXJjaC1yb3cgeyBkaXNwbGF5OiBmbGV4OyBnYXA6IDhweDsgbWFyZ2luLWJvdHRvbTogMTRweDsgfQ==",
-  "LnNlYXJjaC1yb3cgaW5wdXQgeyBtYXJnaW46IDA7IGZsZXg6IDE7IH0=",
-  "LnNlYXJjaC1yb3cgLmJ0biB7IHdpZHRoOiBhdXRvOyBwYWRkaW5nOiAwIDE2cHg7IHdoaXRlLXNwYWNlOiBub3dyYXA7IH0=",
-  "LmdyaWQgeyBkaXNwbGF5OiBncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdChhdXRvLWZpbGwsIG1pbm1heCgyNzBweCwgMWZyKSk7IGdhcDogMTRweDsgfQ==",
-  "LmNhcmQgeyBiYWNrZ3JvdW5kOiAjZmZmZmZmOyBwYWRkaW5nOiAxNnB4OyBib3JkZXItcmFkaXVzOiAxNHB4OyBib3JkZXI6IDFweCBzb2xpZCAjZTJlOGYwOyBib3gtc2hhZG93OiAwIDJweCA2cHggcmdiYSgxNSwgMjMsIDQyLCAwLjA0KTsgZGlzcGxheTogZmxleDsgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyB9",
-  "LnRvcCB7IGRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsgYWxpZ24taXRlbXM6IGNlbnRlcjsgfQ==",
-  "LnRhZyB7IGJhY2tncm91bmQ6ICNlZmY2ZmY7IGNvbG9yOiAjMWQ0ZWQ4OyBib3JkZXI6IDFweCBzb2xpZCAjYmZkYmZlOyBmb250LXNpemU6IDExcHg7IGZvbnQtd2VpZ2h0OiA3MDA7IHBhZGRpbmc6IDJweCA5cHg7IGJvcmRlci1yYWRpdXM6IDk5OXB4OyB9",
-  "LmVkaXQgeyBiYWNrZ3JvdW5kOiAjZmVmM2M3OyBjb2xvcjogI2I0NTMwOTsgYm9yZGVyOiBub25lOyBwYWRkaW5nOiA0cHggOXB4OyBib3JkZXItcmFkaXVzOiA2cHg7IGZvbnQtc2l6ZTogMTJweDsgZm9udC13ZWlnaHQ6IDcwMDsgY3Vyc29yOiBwb2ludGVyOyB9",
-  "LmRlbCB7IGJhY2tncm91bmQ6ICNmZWUyZTI7IGNvbG9yOiAjZGMyNjI2OyBib3JkZXI6IG5vbmU7IHBhZGRpbmc6IDRweCA5cHg7IGJvcmRlci1yYWRpdXM6IDZweDsgZm9udC1zaXplOiAxMnB4OyBmb250LXdlaWdodDogNzAwOyBjdXJzb3I6IHBvaW50ZXI7IH0=",
-  "LmNhcmQgaDMgeyBtYXJnaW46IDEwcHggMCA2cHg7IGZvbnQtc2l6ZTogMTZweDsgY29sb3I6ICMwZjE3MmE7IGxpbmUtaGVpZ2h0OiAxLjQ7IH0=",
-  "LmNhcmQtbWV0YSB7IGZvbnQtc2l6ZTogMTJweDsgY29sb3I6ICM2NDc0OGI7IG1hcmdpbjogMCAwIDhweDsgd29yZC1icmVhazogYnJlYWstYWxsOyB9",
-  "LmNhcmQtZGVzYyB7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6ICMzMzQxNTU7IG1hcmdpbjogMDsgd2hpdGUtc3BhY2U6IHByZS13cmFwOyB3b3JkLWJyZWFrOiBicmVhay13b3JkOyB9",
-  "LmFjdHMgeyBkaXNwbGF5OiBmbGV4OyBnYXA6IDhweDsgbWFyZ2luLXRvcDogMTRweDsgfQ==",
-  "LmFjdHMgLmJ0biB7IHBhZGRpbmc6IDEwcHggMTJweDsgZm9udC1zaXplOiAxM3B4OyB9",
-  "LmVtcHR5IHsgZ3JpZC1jb2x1bW46IDEgLyAtMTsgdGV4dC1hbGlnbjogY2VudGVyOyBwYWRkaW5nOiA0NHB4IDE2cHg7IGNvbG9yOiAjNjQ3NDhiOyBiYWNrZ3JvdW5kOiAjZmZmZmZmOyBib3JkZXItcmFkaXVzOiAxNHB4OyBib3JkZXI6IDFweCBkYXNoZWQgI2NiZDVlMTsgZm9udC1zaXplOiAxNHB4OyB9",
-  "LmRtLXJvdyB7IGJhY2tncm91bmQ6ICNmZmZmZmY7IHBhZGRpbmc6IDE0cHggMTZweDsgYm9yZGVyLXJhZGl1czogMTJweDsgYm9yZGVyOiAxcHggc29saWQgI2UyZThmMDsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczogY2VudGVyOyBtYXJnaW4tYm90dG9tOiAxMHB4OyBnYXA6IDEwcHg7IH0=",
-  "Lm0tYmcgeyBwb3NpdGlvbjogZml4ZWQ7IGluc2V0OiAwOyBiYWNrZ3JvdW5kOiByZ2JhKDE1LCAyMywgNDIsIDAuNik7IGRpc3BsYXk6IG5vbmU7IGp1c3RpZnktY29udGVudDogY2VudGVyOyBhbGlnbi1pdGVtczogY2VudGVyOyBwYWRkaW5nOiAxMnB4OyB6LWluZGV4OiA1MDsgfQ==",
-  "LmMtYm94IHsgYmFja2dyb3VuZDogI2ZmZmZmZjsgd2lkdGg6IDEwMCUsIG1heC13aWR0aDogNDQwcHg7IGJvcmRlci1yYWRpdXM6IDE2cHg7IG92ZXJmbG93OiBoaWRkZW47IGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGhlaWdodDogODJkdmg7IG1heC1oZWlnaHQ6IDU2MHB4OyB9",
-  "LmMtaGVhZCB7IGJhY2tncm91bmQ6ICMwZjE3MmE7IGNvbG9yOiAjZmZmZmZmOyBwYWRkaW5nOiAxMnB4IDE2cHg7IGRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZm9udC1zaXplOiAxNHB4OyBmbGV4LXNocmluazogMDsgfQ==",
-  "LmMtbG9nIHsgZmxleDogMTsgcGFkZGluZzogMTRweDsgb3ZlcmZsb3cteTogYXV0bzsgYmFja2dyb3VuZDogI2YxZjVmOTsgZGlzcGxheTogZmxleDsgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsgZ2FwOiAxMHB4OyB9",
-  "Lm1zZyB7IG1heC13aWR0aDogODAlOyBwYWRkaW5nOiAxMHB4IDEzcHg7IGJvcmRlci1yYWRpdXM6IDE0cHg7IGZvbnQtc2l6ZTogMTRweDsgbGluZS1oZWlnaHQ6IDEuNDU7IHdoaXRlLXNwYWNlOiBwcmUtd3JhcDsgd29yZC1icmVhazogYnJlYWstd29yZDsgfQ==",
-  "Lm1zZy5tZSB7IGFsaWduLXNlbGY6IGZsZXgtZW5kOyBiYWNrZ3JvdW5kOiAjMjU2M2ViOyBjb2xvcjogI2ZmZmZmZjsgfQ==",
-  "Lm1zZy5vdGhlciB7IGFsaWduLXNlbGY6IGZsZXgtc3RhcnQ7IGJhY2tncm91bmQ6ICNmZmZmZmY7IGNvbG9yOiAjMGYxNzJhOyBib3JkZXI6IDFweCBzb2xpZCAjZTJlOGYwOyB9",
-  "Lm1zZy1zZW5kZXIgeyBmb250LXNpemU6IDExcHg7IGNvbG9yOiAjNjQ3NDhiOyBtYXJnaW4tYm90dG9tOiAycHg7IGRpc3BsYXk6IGJsb2NrOyB9",
-  "LmMtaW4geyBkaXNwbGF5OiBmbGV4OyBnYXA6IDhweDsgcGFkZGluZzogMTBweDsgYmFja2dyb3VuZDogI2ZmZmZmZjsgYm9yZGVyLXRvcDogMXB4IHNvbGlkICNlMmU4ZjA7IGZsZXgtc2hyaW5rOiAwOyB9",
-  "LmMtaW4gaW5wdXQgeyBtYXJnaW46IDA7IGZsZXg6IDE7IHBhZGRpbmc6IDEwcHggMTJweDsgfQ==",
-  "LmMtaW4gLmJ0biB7IHdpZHRoOiBhdXRvOyBwYWRkaW5nOiAwIDE2cHg7IH0=",
-  "LmFpLW1vZGVzIHsgZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAxZnIgMWZyOyBnYXA6IDEwcHg7IG1hcmdpbi1ib3R0b206IDEycHg7IH0=",
-  "LmFpLW1vZGUtY2FyZCB7IGJhY2tncm91bmQ6ICNmZmZmZmY7IGJvcmRlcjogMnB4IHNvbGlkICNlMmU4ZjA7IGJvcmRlci1yYWRpdXM6IDE0cHg7IHBhZGRpbmc6IDE0cHg7IGN1cnNvcjogcG9pbnRlcjsgdGV4dC1hbGlnbjogbGVmdDsgfQ==",
-  "LmFpLW1vZGUtY2FyZC5hY3RpdmUgeyBiYWNrZ3JvdW5kOiAjZWZmNmZmOyBib3JkZXItY29sb3I6ICMyNTYzZWI7IH0=",
-  "LmFpLW1vZGUtY2FyZCBiIHsgZGlzcGxheTogYmxvY2s7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6ICMwZjE3MmE7IG1hcmdpbi1ib3R0b206IDRweDsgfQ==",
-  "LmFpLW1vZGUtY2FyZCBzcGFuIHsgZm9udC1zaXplOiAxMnB4OyBjb2xvcjogIzQ3NTU2OTsgZGlzcGxheTogYmxvY2s7IGxpbmUtaGVpZ2h0OiAxLjQ7IH0=",
-  "LmFpLXBhbmVsIHsgYmFja2dyb3VuZDogI2ZmZmZmZjsgYm9yZGVyOiAxcHggc29saWQgI2UyZThmMDsgYm9yZGVyLXJhZGl1czogMTZweDsgb3ZlcmZsb3c6IGhpZGRlbjsgYm94LXNoYWRvdzogMCA0cHggMTJweCByZ2JhKDE1LCAyMywgNDIsIDAuMDUpOyB9",
-  "LmFpLWhlYWQgeyBwYWRkaW5nOiAxNHB4IDE2cHg7IGJvcmRlci1ib3R0b206IDFweCBzb2xpZCAjZTJlOGYwOyBkaXNwbGF5OiBmbGV4OyBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGJhY2tncm91bmQ6ICNmOGZhZmM7IH0=",
-  "LmFpLWhlYWQtdGl0bGUgeyBmb250LXdlaWdodDogODAwOyBmb250LXNpemU6IDE1cHg7IGNvbG9yOiAjMGYxNzJhOyBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDZweDsgfQ==",
-  "LmFpLXN1YiB7IGZvbnQtc2l6ZTogMTJweDsgY29sb3I6ICM0NzU1Njk7IHBhZGRpbmc6IDEwcHggMTZweCAwOyBtYXJnaW46IDA7IH0=",
-  "LmFpLWxvZyB7IGhlaWdodDogMzQwcHg7IG92ZXJmbG93LXk6IGF1dG87IHBhZGRpbmc6IDE2cHg7IGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGdhcDogMTJweDsgYmFja2dyb3VuZDogI2ZmZmZmZjsgfQ==",
+var tab='event',uMail=localStorage.getItem('ch_user')||'',posts=JSON.parse(localStorage.getItem('ch_posts')||'[{"id":"1","type":"event","title":"AI活用ワークショップ","meta":"水曜 16:30 23号館","desc":"質問型AIを使ったレポート作成体験会です！"}]'),aiMode='think',aiHist=[];
+function el(i){return document.getElementById(i);}
+function isJ(m){m=m.trim().toLowerCase();return m.indexOf('@')>0&&(m.slice(-12)==='@josai.ac.jp'||m.slice(-15)==='@st.josai.ac.jp');}
+if(uMail){el('s1').style.display='none';el('s3').style.display='block';el('uLab').textContent=uMail;draw();}
+el('b1').onclick=function(){var m=el('mail').value.trim().toLowerCase();if(!isJ(m)){el('e1').textContent='城西大学のメールのみ利用できます';return;}uMail=m;el('showM').textContent=m;el('s1').style.display='none';el('s2').style.display='flex';};
+el('bBack').onclick=function(){el('s2').style.display='none';el('s1').style.display='flex';};
+el('b2').onclick=function(){if(el('code').value.trim()!=='123456'){el('e2').textContent='コードが違います';return;}localStorage.setItem('ch_user',uMail);el('s2').style.display='none';el('s3').style.display='block';el('uLab').textContent=uMail;draw();};
+el('bOut').onclick=function(){localStorage.removeItem('ch_user');location.reload();};
+var ts=document.querySelectorAll('.tab');
+for(var i=0;i<ts.length;i++){ts[i].onclick=function(){for(var j=0;j<ts.length;j++)ts[j].classList.remove('active');this.classList.add('active');tab=this.getAttribute('data-t');el('postSec').style.display=(tab==='dm'||tab==='ai')?'none':'block';el('dmSec').style.display=(tab==='dm')?'block':'none';el('aiSec').style.display=(tab==='ai')?'block':'none';if(tab==='ai')initAi();else draw();};}
+el('bForm').onclick=function(){el('fArea').style.display='block';};el('bCancelPost').onclick=function(){el('fArea').style.display='none';};
+el('bAdd').onclick=function(){var t=el('inTitle').value.trim(),d=el('inDesc').value.trim();if(!t||!d)return;posts.unshift({id:''+Date.now(),type:el('inT').value,title:t,meta:el('inMeta').value||'学内',desc:d});localStorage.setItem('ch_posts',JSON.stringify(posts));el('fArea').style.display='none';draw();};
+el('kw').oninput=draw;
 </script>
 </body>
 </html>
