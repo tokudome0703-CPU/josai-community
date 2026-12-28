@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>城西大学 学内コミュニティ</title>
+<script>
+document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2"></scr'+'ipt>');
+</script>
 <style>
 *{box-sizing:border-box}body{font-family:sans-serif;background:#f1f5f9;color:#0f172a;margin:0;line-height:1.5}
 .center{display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:20px}
@@ -13,13 +16,22 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd
 .err{color:#dc2626;font-size:13px;font-weight:700;margin-top:8px;min-height:18px}
 .btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:700;cursor:pointer;background:#2563eb;color:#fff;font-size:14px}
 .btn-sub{background:#e2e8f0;color:#334155}.btn-ok{background:#059669}
-header{background:#0f172a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+header{background:#0f172a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .wrap{max-width:860px;margin:16px auto;padding:0 14px 40px}
 .tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
 .tab{background:#fff;border:1px solid #cbd5e1;color:#334155;padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap}
 .tab.active{background:#2563eb;border-color:#2563eb;color:#fff}.tab.ai-tab.active{background:#0f172a;border-color:#0f172a}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .card{background:#fff;padding:16px;border-radius:14px;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tag{background:#dbeafe;color:#1d4ed8;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.edit{background:#fef3c7;color:#b45309;border:none;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
+.del{background:#fee2e2;color:#dc2626;border:none;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
+.acts{display:flex;gap:8px;margin-top:12px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 14px;color:#64748b;background:#fff;border-radius:14px;border:1px dashed #cbd5e1;font-size:14px}
+.dm-row{background:#fff;padding:14px 16px;border-radius:14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.chk-row{display:flex;align-items:center;gap:8px;margin:8px 0 12px;font-size:13px;color:#334155;cursor:pointer}
+.chk-row input{width:auto;margin:0}
 .ai-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .ai-mode-card{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:14px;cursor:pointer;text-align:left}
 .ai-mode-card.active{border-color:#2563eb;background:#eff6ff}
@@ -44,31 +56,146 @@ header{background:#0f172a;color:#fff;padding:14px 18px;display:flex;justify-cont
 <body>
 <div id="s1" class="center"><div class="box"><h2>🎓 城西大学コミュニティ</h2><div class="hint">城西大学のメール限定（〇〇@josai.ac.jp / 〇〇@st.josai.ac.jp）</div><input type="email" id="mail" placeholder="〇〇@josai.ac.jp"><button type="button" class="btn" id="b1">認証コードを送信</button><div class="err" id="e1"></div></div></div>
 <div id="s2" class="center" style="display:none"><div class="box"><h2>📩 認証コード入力</h2><p><b id="showM"></b> に送信（試用コード：123456）</p><input type="text" id="code" maxlength="6" placeholder="123456"><button type="button" class="btn" id="b2">ログインする</button><button type="button" class="btn btn-sub" id="bBack" style="margin-top:8px">戻る</button><div class="err" id="e2"></div></div></div>
-<div id="s3" style="display:none"><header><b>🎓 城西大学コミュニティ</b><div><span id="uLab" style="font-size:11px;margin-right:8px"></span><button type="button" id="bOut">ログアウト</button></div></header>
+<div id="s3" style="display:none"><header><b>🎓 城西大学コミュニティ</b><div><span id="uLab" style="font-size:11px;margin-right:8px"></span><button type="button" id="bOut" style="padding:4px 8px;border-radius:6px;border:none;cursor:pointer">ログアウト</button></div></header>
 <div class="wrap"><div class="tabs"><button type="button" class="tab active" data-t="event">📅 イベント</button><button type="button" class="tab" data-t="club">🏫 団体</button><button type="button" class="tab" data-t="match">🤝 仲間募集</button><button type="button" class="tab" data-t="dm">💌 チャット</button><button type="button" class="tab ai-tab" data-t="ai">💬 質問型AI</button></div>
 <div id="postSec"><div style="display:flex;gap:8px;margin-bottom:14px"><input type="text" id="kw" placeholder="🔍 検索..." style="margin:0"><button type="button" class="btn btn-ok" id="bForm" style="width:auto;white-space:nowrap">＋ 投稿</button></div>
-<div id="fArea" class="box" style="max-width:none;text-align:left;margin-bottom:16px;display:none"><select id="inT"><option value="event">📅 イベント</option><option value="club">🏫 団体</option><option value="match">🤝 仲間募集</option></select><input type="text" id="inTitle" placeholder="タイトル"><input type="text" id="inMeta" placeholder="日時・場所"><textarea id="inDesc" rows="3" placeholder="詳細"></textarea><div style="display:flex;gap:8px"><button type="button" class="btn btn-sub" id="bCancelPost">戻る</button><button type="button" class="btn" id="bAdd">公開</button></div></div><div class="grid" id="list"></div></div>
+<div id="fArea" class="box" style="max-width:none;text-align:left;margin-bottom:16px;display:none"><select id="inT"><option value="event">📅 イベント</option><option value="club">🏫 団体</option><option value="match">🤝 仲間募集</option></select><input type="text" id="inTitle" placeholder="タイトル"><input type="text" id="inMeta" placeholder="日時・場所"><textarea id="inDesc" rows="3" placeholder="詳細"></textarea><input type="text" id="inEditors" placeholder="共同編集メンバーのメール（任意・カンマ区切り）"><label class="chk-row"><input type="checkbox" id="inOpenEdit"> 学内の誰でもこの投稿を編集・削除できるようにする</label><div style="display:flex;gap:8px"><button type="button" class="btn btn-sub" id="bCancelPost">戻る</button><button type="button" class="btn" id="bAdd">公開</button></div></div><div class="grid" id="list"></div></div>
 <div id="dmSec" style="display:none"><div class="box" style="max-width:none;text-align:left;margin-bottom:16px"><input type="text" id="dmName" placeholder="相手の表示名"><input type="email" id="dmMail" placeholder="相手の大学メール"><button type="button" class="btn btn-ok" id="bNewDm">チャット開始</button><div class="err" id="eDm"></div></div><div id="dmList"></div></div>
 <div id="aiSec" style="display:none"><div class="ai-modes"><div class="ai-mode-card active" id="modeThink"><b>🧠 THINK</b><div style="font-size:12px;color:#475569">自分の考えを整理し、深める。</div></div><div class="ai-mode-card" id="modeChallenge"><b>⚡ CHALLENGE</b><div style="font-size:12px;color:#475569">新しい視点や反対意見に挑戦する。</div></div></div>
 <div class="ai-panel"><div class="ai-head"><b>💬 SOCRATIC AI (<span id="aiModeBadge">THINK</span>)</b><button type="button" id="bAiReset">リセット</button></div>
 <div class="ai-log" id="aiLog"></div><div class="ai-chips"><span class="ai-chip" data-q="I was sleeping when he called me. 翻訳して">例1：英語翻訳</span><span class="ai-chip" data-q="ド・モアブルの定理ってなんだっけ？">例2：数学の定理</span><span class="ai-chip" data-q="AI時代の大学教育についてレポートを書きたい">例3：レポート</span></div>
 <div class="ai-in"><textarea id="aiTxt" rows="2" placeholder="疑問や考えを入力..." style="margin:0"></textarea><button type="button" class="btn" id="bAiSend" style="width:auto">送信</button></div><div style="text-align:center;font-size:11px;color:#94a3b8;padding:6px">JOSAI INTELLIGENCE | Learn to think, not just to answer.</div></div></div></div></div>
-<div id="cModal" class="m-bg"><div class="c-box"><div class="c-head"><b id="cTitle">💬 チャット</b><button type="button" id="bCloseC" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div><div class="c-log" id="cLog"></div><div class="c-in"><input type="text" id="cTxt" placeholder="メッセージ..." style="margin:0"><button type="button" class="btn" id="bSend" style="width:auto">送信</button></div></div></div>
+<div id="cModal" class="m-bg"><div class="c-box"><div class="c-head"><b id="cTitle">💬 チャット</b><button type="button" id="bCloseC" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer">✕</button></div><div class="c-log" id="cLog"></div><div class="c-in"><input type="text" id="cTxt" placeholder="メッセージ..." style="margin:0"><button type="button" class="btn" id="bSend" style="width:auto">送信</button></div></div></div>
 <script>
-var tab='event',uMail=localStorage.getItem('ch_user')||'',posts=JSON.parse(localStorage.getItem('ch_posts')||'[{"id":"1","type":"event","title":"AI活用ワークショップ","meta":"水曜 16:30 23号館","desc":"質問型AIを使ったレポート作成体験会です！"}]'),aiMode='think',aiHist=[];
+var sb = window.supabase.createClient('https://' + 'vztubcokneznovvydnmp' + '.supabase.co', 'sb_publishable_oJaJpcGS6ayXwoVUcGecYA_ZHPYM83U');
+var ADMIN_MAILS = ['tokudome@josai.ac.jp', 'tokudome@st.josai.ac.jp'];
+var tab='event',uMail=localStorage.getItem('ch_user')||'',posts=new Array(),dms=JSON.parse(localStorage.getItem('ch_dms')||'null')||new Array(),localJoined=JSON.parse(localStorage.getItem('ch_joined')||'{}'),cid=null,busy=false,aiMode='think',aiHist=new Array();
+
 function el(i){return document.getElementById(i);}
 function isJ(m){m=m.trim().toLowerCase();return m.indexOf('@')>0&&(m.slice(-12)==='@josai.ac.jp'||m.slice(-15)==='@st.josai.ac.jp');}
-if(uMail){el('s1').style.display='none';el('s3').style.display='block';el('uLab').textContent=uMail;draw();}
+function parseEditors(str){
+  if(!str)return new Array();
+  var parts=str.split(','),res=new Array();
+  for(var i=0;i<parts.length;i++){
+    var m=parts[i].trim().toLowerCase();
+    if(m&&res.indexOf(m)===-1)res.push(m);
+  }
+  return res;
+}
+function canEdit(item){
+  var cur=uMail.trim().toLowerCase();
+  if(!cur)return false;
+  if(item.open_edit)return true;
+  if(item.author&&item.author.toLowerCase()===cur)return true;
+  if(ADMIN_MAILS.indexOf(cur)!==-1)return true;
+  if(Array.isArray(item.editors)){
+    for(var i=0;i<item.editors.length;i++){
+      if(item.editors[i].toLowerCase()===cur)return true;
+    }
+  }
+  return false;
+}
+
+async function loadPosts(){var res=await sb.from('posts').select().order('id',{ascending:false});if(res.data){posts=res.data;draw();}}
+if(uMail){el('s1').style.display='none';el('s3').style.display='block';el('uLab').textContent=uMail;loadPosts();}
 el('b1').onclick=function(){var m=el('mail').value.trim().toLowerCase();if(!isJ(m)){el('e1').textContent='城西大学のメールのみ利用できます';return;}uMail=m;el('showM').textContent=m;el('s1').style.display='none';el('s2').style.display='flex';};
 el('bBack').onclick=function(){el('s2').style.display='none';el('s1').style.display='flex';};
-el('b2').onclick=function(){if(el('code').value.trim()!=='123456'){el('e2').textContent='コードが違います';return;}localStorage.setItem('ch_user',uMail);el('s2').style.display='none';el('s3').style.display='block';el('uLab').textContent=uMail;draw();};
+el('b2').onclick=function(){if(el('code').value.trim()!=='123456'){el('e2').textContent='コードが違います';return;}localStorage.setItem('ch_user',uMail);el('s2').style.display='none';el('s3').style.display='block';el('uLab').textContent=uMail;loadPosts();};
 el('bOut').onclick=function(){localStorage.removeItem('ch_user');location.reload();};
+
 var ts=document.querySelectorAll('.tab');
 for(var i=0;i<ts.length;i++){ts[i].onclick=function(){for(var j=0;j<ts.length;j++)ts[j].classList.remove('active');this.classList.add('active');tab=this.getAttribute('data-t');el('postSec').style.display=(tab==='dm'||tab==='ai')?'none':'block';el('dmSec').style.display=(tab==='dm')?'block':'none';el('aiSec').style.display=(tab==='ai')?'block':'none';if(tab==='ai')initAi();else draw();};}
 el('bForm').onclick=function(){el('fArea').style.display='block';};el('bCancelPost').onclick=function(){el('fArea').style.display='none';};
-el('bAdd').onclick=function(){var t=el('inTitle').value.trim(),d=el('inDesc').value.trim();if(!t||!d)return;posts.unshift({id:''+Date.now(),type:el('inT').value,title:t,meta:el('inMeta').value||'学内',desc:d});localStorage.setItem('ch_posts',JSON.stringify(posts));el('fArea').style.display='none';draw();};
+
+el('bAdd').onclick=async function(){
+  var t=el('inTitle').value.trim(),d=el('inDesc').value.trim();
+  if(!t||!d)return alert('タイトルと詳細を入力してください');
+  var id='p_'+Date.now();
+  var eds=parseEditors(el('inEditors').value);
+  var isOpen=el('inOpenEdit').checked;
+  var res=await sb.from('posts').insert([{id:id,type:el('inT').value,title:t,meta:el('inMeta').value.trim()||'学内',desc:d,author:uMail,editors:eds,open_edit:isOpen,count:1,joined_users:[uMail]}]);
+  if(res.error)return alert('投稿エラー: '+res.error.message);
+  localJoined[id]=true;localStorage.setItem('ch_joined',JSON.stringify(localJoined));
+  await sb.from('messages').insert([{room_id:id,sender:'system',text:'こんにちは！「'+t+'」について気軽にメッセージしてください！'}]);
+  el('inTitle').value='';el('inMeta').value='';el('inDesc').value='';el('inEditors').value='';el('inOpenEdit').checked=false;el('fArea').style.display='none';
+  loadPosts();
+};
+
+el('bNewDm').onclick=function(){var n=el('dmName').value.trim(),m=el('dmMail').value.trim().toLowerCase();if(!n){el('eDm').textContent='相手の表示名を入力してください';return;}if(!isJ(m)){el('eDm').textContent='城西大学のメールを入力してください';return;}el('eDm').textContent='';var pair=[uMail,m].sort().join('_');var id='dm_'+pair;dms.unshift({id:id,name:n,mail:m});localStorage.setItem('ch_dms',JSON.stringify(dms));el('dmName').value='';el('dmMail').value='';draw();openC(id,n+'（'+m+'）');};
 el('kw').oninput=draw;
-function draw(){var k=el('kw').value.toLowerCase(),box=el('list');box.innerHTML='';posts.filter(function(x){return x.type===tab&&(x.title.toLowerCase().indexOf(k)!==-1||x.desc.toLowerCase().indexOf(k)!==-1);}).forEach(function(it){var d=document.createElement('div');d.className='card';var b=document.createElement('b');b.textContent=it.title;var p=document.createElement('p');p.textContent=it.meta+' / '+it.desc;d.appendChild(b);d.appendChild(p);box.appendChild(d);});}
+
+function draw(){
+if(tab==='dm'){var dl=el('dmList');dl.innerHTML='';if(dms.length===0){var em=document.createElement('div');em.className='empty';em.textContent='まだ個人チャットがありません。';dl.appendChild(em);return;}for(var x=0;x<dms.length;x++){var dm=dms[x],row=document.createElement('div');row.className='dm-row';var info=document.createElement('div'),b=document.createElement('b'),sub=document.createElement('div');b.textContent='👤 '+dm.name;sub.style.cssText='font-size:12px;color:#64748b';sub.textContent=dm.mail;info.appendChild(b);info.appendChild(sub);var btns=document.createElement('div');btns.style.cssText='display:flex;gap:6px';var ob=document.createElement('button');ob.type='button';ob.className='btn';ob.style.cssText='width:auto;padding:8px 14px';ob.textContent='💬 開く';ob.onclick=(function(t){return function(){openC(t.id,t.name);};})(dm);var db=document.createElement('button');db.type='button';db.className='del';db.textContent='削除';db.onclick=(function(tid){return function(){delDm(tid);};})(dm.id);btns.appendChild(ob);btns.appendChild(db);row.appendChild(info);row.appendChild(btns);dl.appendChild(row);}return;}
+var k=el('kw').value.toLowerCase(),box=el('list'),shown=0;box.innerHTML='';
+for(var i=0;i<posts.length;i++){
+var it=posts[i];if(it.type!==tab)continue;
+if(it.title.toLowerCase().indexOf(k)===-1&&it.desc.toLowerCase().indexOf(k)===-1)continue;
+shown++;
+var listUsers=Array.isArray(it.joined_users)?it.joined_users:new Array();
+var isJoined=(listUsers.indexOf(uMail)!==-1)||Boolean(localJoined[it.id]);
+var totalCount=listUsers.length>0?listUsers.length:(it.count||1);
+var edCount=Array.isArray(it.editors)?it.editors.length:0;
+
+var c=document.createElement('div');c.className='card';
+var topWrap=document.createElement('div'),top=document.createElement('div');top.className='top';
+var tg=document.createElement('span');tg.className='tag';tg.textContent=it.open_edit?'全員編集可':(edCount>0?'共同編集('+(edCount+1)+'名)':'新着');top.appendChild(tg);
+if(canEdit(it)){var ctrl=document.createElement('div');ctrl.style.cssText='display:flex;gap:4px';var edB=document.createElement('button');edB.type='button';edB.className='edit';edB.textContent='編集';edB.onclick=(function(pid){return function(){editIt(pid);};})(it.id);var dlB=document.createElement('button');dlB.type='button';dlB.className='del';dlB.textContent='削除';dlB.onclick=(function(pid){return function(){delIt(pid);};})(it.id);ctrl.appendChild(edB);ctrl.appendChild(dlB);top.appendChild(ctrl);}
+var b=document.createElement('b');b.style.cssText='font-size:16px;display:block;margin-bottom:4px';b.textContent=it.title;
+var pm=document.createElement('div');pm.style.cssText='font-size:12px;color:#64748b;margin-bottom:6px';pm.textContent=it.meta+(it.author?' ｜ 投稿: '+it.author:'');
+var p=document.createElement('p');p.style.cssText='font-size:14px;margin:0;white-space:pre-wrap';p.textContent=it.desc;
+topWrap.appendChild(top);topWrap.appendChild(b);topWrap.appendChild(pm);topWrap.appendChild(p);
+
+var acts=document.createElement('div');acts.className='acts';
+var jb=document.createElement('button');jb.type='button';jb.className=isJoined?'btn btn-ok':'btn';jb.textContent=(isJoined?'✅ 参加済み(':'👍 参加(')+totalCount+')';jb.onclick=(function(pid){return function(){toggleJoin(pid);};})(it.id);
+var cb=document.createElement('button');cb.type='button';cb.className='btn btn-sub';cb.textContent='💬 チャット';cb.onclick=(function(item){return function(){openC(item.id,item.title);};})(it);
+acts.appendChild(jb);acts.appendChild(cb);c.appendChild(topWrap);c.appendChild(acts);box.appendChild(c);
+}
+if(shown===0){var em2=document.createElement('div');em2.className='empty';em2.textContent='まだ投稿がありません。「＋ 投稿」から追加できます。';box.appendChild(em2);}
+}
+
+async function toggleJoin(id){
+if(busy)return;
+busy=true;
+var res=await sb.from('posts').select('joined_users,count').eq('id',id).single();
+var users=(res.data&&Array.isArray(res.data.joined_users))?res.data.joined_users.slice():new Array();
+var currentlyJoined=(users.indexOf(uMail)!==-1)||Boolean(localJoined[id]);
+if(!currentlyJoined){
+if(users.indexOf(uMail)===-1)users.push(uMail);
+localJoined[id]=true;
+}else{
+users=users.filter(function(x){return x!==uMail;});
+delete localJoined[id];
+}
+localStorage.setItem('ch_joined',JSON.stringify(localJoined));
+await sb.from('posts').update({joined_users:users,count:users.length}).eq('id',id);
+await loadPosts();
+busy=false;
+}
+
+async function editIt(id){
+  for(var i=0;i<posts.length;i++){
+    if(posts[i].id===id){
+      if(!canEdit(posts[i]))return alert('編集権限がありません');
+      var nt=prompt('タイトルを編集:',posts[i].title);if(nt===null)return;
+      var nm=prompt('日時・場所を編集:',posts[i].meta);if(nm===null)return;
+      var nd=prompt('詳細を編集:',posts[i].desc);if(nd===null)return;
+      var curEds=Array.isArray(posts[i].editors)?posts[i].editors.join(', '):'';
+      var ne=prompt('共同編集メンバーのメール（カンマ区切り）:',curEds);if(ne===null)return;
+      var openAns=confirm('学内の全員に編集を許可しますか？（OK＝全員可 / キャンセル＝メンバー限定）');
+      await sb.from('posts').update({title:nt.trim()||posts[i].title,meta:nm.trim()||posts[i].meta,desc:nd.trim()||posts[i].desc,editors:parseEditors(ne),open_edit:openAns}).eq('id',id);
+      loadPosts();break;
+    }
+  }
+}
+async function delIt(id){for(var i=0;i<posts.length;i++){if(posts[i].id===id&&!canEdit(posts[i]))return alert('削除権限がありません');}if(confirm('削除しますか？')){await sb.from('posts').delete().eq('id',id);loadPosts();}}
+function delDm(id){if(confirm('リストから削除しますか？')){dms=dms.filter(function(x){return x.id!==id;});localStorage.setItem('ch_dms',JSON.stringify(dms));draw();}}
+function openC(id,label){cid=id;el('cTitle').textContent='💬 '+label;el('cModal').style.display='flex';drawC();}
+el('bCloseC').onclick=function(){el('cModal').style.display='none';cid=null;};
+el('bSend').onclick=sendC;el('cTxt').onkeydown=function(e){if(e.key==='Enter')sendC();};
+async function sendC(){var txt=el('cTxt').value.trim();if(!txt||!cid)return;el('cTxt').value='';await sb.from('messages').insert([{room_id:cid,sender:uMail,text:txt}]);drawC();}
+async function drawC(){if(!cid)return;var log=el('cLog');var res=await sb.from('messages').select().eq('room_id',cid).order('id',{ascending:true});var msgs=res.data||new Array();log.innerHTML='';for(var i=0;i<msgs.length;i++){var d=document.createElement('div');var isMe=(msgs[i].sender===uMail);d.className='msg '+(isMe?'me':'other');d.textContent=(isMe?'':(msgs[i].sender==='system'?'':msgs[i].sender+': '))+msgs[i].text;log.appendChild(d);}log.scrollTop=log.scrollHeight;}
+setInterval(function(){if(uMail&&tab!=='dm'&&tab!=='ai'&&!busy)loadPosts();if(cid)drawC();},4000);
+
 el('modeThink').onclick=function(){aiMode='think';el('modeThink').classList.add('active');el('modeChallenge').classList.remove('active');el('aiModeBadge').textContent='THINK';};
 el('modeChallenge').onclick=function(){aiMode='challenge';el('modeChallenge').classList.add('active');el('modeThink').classList.remove('active');el('aiModeBadge').textContent='CHALLENGE';};
 el('bAiReset').onclick=function(){aiHist=new Array();initAi();};
@@ -76,7 +203,7 @@ var cs=document.querySelectorAll('.ai-chip');for(var i=0;i<cs.length;i++){cs[i].
 function initAi(){if(!aiHist.length){el('aiLog').innerHTML='';addAi('bot','こんにちは！SOCRATIC AIです。答えはすぐ教えず、あなたの考えを引き出す「問い」を返します。何でも聞いてね！');}}
 function addAi(r,t){var d=document.createElement('div');d.className='ai-bubble '+r;d.textContent=t;el('aiLog').appendChild(d);el('aiLog').scrollTop=el('aiLog').scrollHeight;}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='bAiSend'){var inp=el('aiTxt'),t=inp.value.trim();if(!t)return;inp.value='';addAi('user',t);aiHist.push(t);var rep=(aiMode==='challenge')?'あえて反対の立場から聞くけれど、その考えが通用しない例外はどんな時だと思う？':(t.indexOf('sleeping')!==-1?'面白い問いだね！まず、あなた自身はどう訳せそうと考えている？理由も教えて！':(t.indexOf('寝た')!==-1?'いいね！では "was sleeping" の形に注目。「寝た」と「寝ていた」、どっちが近い？':(t.indexOf('寝ていた')!==-1?'その通り！過去進行形「〜していた」だね。自分でたどり着けたね！':'いいテーマだね！いきなり答えを出す前に、まず今の時点であなた自身はどう考えているか教えてくれる？')));setTimeout(function(){addAi('bot',rep);},300);}});
-
 </script>
 </body>
 </html>
+
