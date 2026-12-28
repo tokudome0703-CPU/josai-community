@@ -68,6 +68,15 @@ for(var i=0;i<ts.length;i++){ts[i].onclick=function(){for(var j=0;j<ts.length;j+
 el('bForm').onclick=function(){el('fArea').style.display='block';};el('bCancelPost').onclick=function(){el('fArea').style.display='none';};
 el('bAdd').onclick=function(){var t=el('inTitle').value.trim(),d=el('inDesc').value.trim();if(!t||!d)return;posts.unshift({id:''+Date.now(),type:el('inT').value,title:t,meta:el('inMeta').value||'学内',desc:d});localStorage.setItem('ch_posts',JSON.stringify(posts));el('fArea').style.display='none';draw();};
 el('kw').oninput=draw;
+function draw(){var k=el('kw').value.toLowerCase(),box=el('list');box.innerHTML='';posts.filter(function(x){return x.type===tab&&(x.title.toLowerCase().indexOf(k)!==-1||x.desc.toLowerCase().indexOf(k)!==-1);}).forEach(function(it){var d=document.createElement('div');d.className='card';var b=document.createElement('b');b.textContent=it.title;var p=document.createElement('p');p.textContent=it.meta+' / '+it.desc;d.appendChild(b);d.appendChild(p);box.appendChild(d);});}
+el('modeThink').onclick=function(){aiMode='think';el('modeThink').classList.add('active');el('modeChallenge').classList.remove('active');el('aiModeBadge').textContent='THINK';};
+el('modeChallenge').onclick=function(){aiMode='challenge';el('modeChallenge').classList.add('active');el('modeThink').classList.remove('active');el('aiModeBadge').textContent='CHALLENGE';};
+el('bAiReset').onclick=function(){aiHist=new Array();initAi();};
+var cs=document.querySelectorAll('.ai-chip');for(var i=0;i<cs.length;i++){cs[i].onclick=function(){el('aiTxt').value=this.getAttribute('data-q');};}
+function initAi(){if(!aiHist.length){el('aiLog').innerHTML='';addAi('bot','こんにちは！SOCRATIC AIです。答えはすぐ教えず、あなたの考えを引き出す「問い」を返します。何でも聞いてね！');}}
+function addAi(r,t){var d=document.createElement('div');d.className='ai-bubble '+r;d.textContent=t;el('aiLog').appendChild(d);el('aiLog').scrollTop=el('aiLog').scrollHeight;}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='bAiSend'){var inp=el('aiTxt'),t=inp.value.trim();if(!t)return;inp.value='';addAi('user',t);aiHist.push(t);var rep=(aiMode==='challenge')?'あえて反対の立場から聞くけれど、その考えが通用しない例外はどんな時だと思う？':(t.indexOf('sleeping')!==-1?'面白い問いだね！まず、あなた自身はどう訳せそうと考えている？理由も教えて！':(t.indexOf('寝た')!==-1?'いいね！では "was sleeping" の形に注目。「寝た」と「寝ていた」、どっちが近い？':(t.indexOf('寝ていた')!==-1?'その通り！過去進行形「〜していた」だね。自分でたどり着けたね！':'いいテーマだね！いきなり答えを出す前に、まず今の時点であなた自身はどう考えているか教えてくれる？')));setTimeout(function(){addAi('bot',rep);},300);}});
+
 </script>
 </body>
 </html>
