@@ -39,7 +39,7 @@ document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase
     margin: 8px 0;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
-    font-size: 16px; /* iOS自動ズーム防止 */
+    font-size: 16px;
     font-family: inherit;
     background: #ffffff;
     outline: none;
@@ -233,7 +233,6 @@ document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase
     gap: 10px;
   }
 
-  /* チャットモーダル（スマホ最適化） */
   .m-bg {
     position: fixed;
     inset: 0;
@@ -389,7 +388,7 @@ document.write('<scr'+'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase
       <div class="box" style="max-width:none;text-align:left;margin-bottom:16px">
         <b style="font-size:15px">👤 新しい個人チャットを始める</b>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <input type="text" id="dmName" placeholder="相手の名前（例：佐藤 花子）" style="flex:1;min-width:150px;margin:0">
+          <input type="text" id="dmName" placeholder="相手の表示名（例：佐藤 花子）" style="flex:1;min-width:150px;margin:0">
           <input type="email" id="dmMail" placeholder="相手の大学メール（〇〇@josai.ac.jp）" style="flex:1;min-width:190px;margin:0">
           <button type="button" class="btn btn-ok" id="bNewDm" style="width:auto;padding:12px 18px">開始</button>
         </div>
@@ -422,8 +421,8 @@ var uMail = localStorage.getItem('ch_user') || '';
 var data = [];
 var lastDataHash = '';
 var lastChatHash = '';
-var dms = JSON.parse(localStorage.getItem('ch_dms') || 'null') || [];
 var localJoined = JSON.parse(localStorage.getItem('ch_joined') || '{}');
+var hiddenDms = JSON.parse(localStorage.getItem('ch_hidden_dms') || '{}');
 var cid = null;
 var busy = false;
 var sendingMsg = false;
@@ -565,54 +564,74 @@ el('bAdd').onclick = async function() {
   loadPosts(true);
 };
 
-el('bNewDm').onclick = function() {
-  var n = el('dmName').value.trim(), m = el('dmMail').value.trim().toLowerCase();
-  if (!n) { el('eDm').textContent = '相手の名前を入力してください'; return; }
+// 個人チャットの作成（Supabaseに保存して相手側にも自動表示）
+el('bNewDm').onclick = async function() {
+  var btn = el('bNewDm');
+  var n = el('dmName').value.trim();
+  var m = el('dmMail').value.trim().toLowerCase();
+  var cur = uMail.trim().toLowerCase();
+
+  if (!n) { el('eDm').textContent = '相手の表示名を入力してください'; return; }
   if (!isJosaiMail(m)) { el('eDm').textContent = '城西大学のメールアドレス（@josai.ac.jp / @st.josai.ac.jp）を入力してください'; return; }
+  if (m === cur) { el('eDm').textContent = '自分自身のメールアドレスには送信できません'; return; }
   el('eDm').textContent = '';
-  var pair = [uMail, m].sort().join('_');
+
+  var pair = [cur, m].sort().join('_');
   var id = 'dm_' + pair;
-  dms = dms.filter(function(x) { return x.id !== id; });
-  dms.unshift({ id: id, name: n, mail: m });
-  localStorage.setItem('ch_dms', JSON.stringify(dms));
+
+  // 非表示リストに入っていた場合は解除
+  if (hiddenDms[id]) {
+    delete hiddenDms[id];
+    localStorage.setItem('ch_hidden_dms', JSON.stringify(hiddenDms));
+  }
+
+  // すでに同じ2人のDMルームが存在するか確認
+  var existing = null;
+  for (var i = 0; i < data.length; i++) {
+    if (data[i].id === id) { existing = data[i]; break; }
+  }
+
+  if (!existing) {
+    btn.disabled = true;
+    btn.textContent = '作成中...';
+    var res = await sb.from('posts').insert([{
+      id: id,
+      type: 'dm',
+      title: n,
+      meta: m,
+      desc: cur + ' と ' + m + ' の個人チャット',
+      author: cur,
+      count: 2,
+      joined_users: [cur, m]
+    }]);
+    btn.disabled = false;
+    btn.textContent = '開始';
+
+    if (res.error) {
+      el('eDm').textContent = 'チャット作成エラー: ' + res.error.message;
+      return;
+    }
+    await loadPosts(true);
+  } else {
+    draw();
+  }
+
   el('dmName').value = '';
   el('dmMail').value = '';
-  draw();
   openC(id, n + '（' + m + '）');
 };
 
 el('kw').oninput = draw;
 
 function draw() {
+  var cur = uMail.trim().toLowerCase();
+
   if (tab === 'dm') {
     var dl = el('dmList');
     dl.innerHTML = '';
-    if (dms.length === 0) {
-      var em = document.createElement('div');
-      em.className = 'empty';
-      em.textContent = 'まだ個人チャットがありません。上の欄から相手を追加できます。';
-      dl.appendChild(em);
-      return;
-    }
-    for (var x = 0; x < dms.length; x++) {
-      var dm = dms[x], row = document.createElement('div');
-      row.className = 'dm-row';
-      var info = document.createElement('div'), b = document.createElement('b'), sub = document.createElement('div');
-      b.textContent = '👤 ' + dm.name;
-      sub.style.cssText = 'font-size:12px;color:#64748b;word-break:break-all';
-      sub.textContent = dm.mail;
-      info.appendChild(b);
-      info.appendChild(sub);
-
-      var btns = document.createElement('div');
-      btns.style.cssText = 'display:flex;gap:6px;flex-shrink:0';
-      var ob = document.createElement('button');
-      ob.type = 'button';
-      ob.className = 'btn';
-      ob.style.cssText = 'width:auto;padding:8px 12px;font-size:13px';
-      ob.textContent = '💬 開く';
-      ob.onclick = (function(t) { return function() { openC(t.id, t.name); }; })(dm);
-
-      var db = document.createElement('button');
-      db.type = 'button';
-      db.className = 'del';
+    var myDms = [];
+    for (var dIdx = 0; dIdx < data.length; dIdx++) {
+      var item = data[dIdx];
+      if (item.type !== 'dm') continue;
+      if (hiddenDms[item.id]) continue;
+      var members = Array.isArray(item.joined_users) ? item.joined_users : [];
